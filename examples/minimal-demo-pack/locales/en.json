@@ -1,0 +1,53 @@
+{
+  "lang": "en",
+  "display_name": "English",
+  "length_metric": "words",
+  "length_scale": 1.0,
+  "script_guard": null,
+  "ai_cliche_blacklist": [
+    "In today's fast-paced world",
+    "in a world that",
+    "delve into",
+    "rich tapestry",
+    "it is worth noting",
+    "in conclusion",
+    "ontological",
+    "epistemic",
+    "performance review",
+    "team lead",
+    "stakeholders"
+  ],
+  "meta_leak_blacklist": [
+    "this is only an analogy",
+    "this is merely an example",
+    "do not read this literally as a script",
+    "scripture card:"
+  ],
+  "constitutional_overrides": [
+    {
+      "id": "no_preachy_imperative",
+      "source": "bibleome_gate5",
+      "patterns": [
+        "we must ",
+        "we should ",
+        "you must ",
+        "you should ",
+        "christians must ",
+        "never forget to "
+      ]
+    }
+  ],
+  "grounding_guards": {
+    "forced_love_patterns": [
+      "God loves you unconditionally no matter what",
+      "the Father opens His arms to hug you today"
+    ],
+    "forced_trauma_patterns": [
+      "deep childhood trauma",
+      "hidden psychological anxiety",
+      "crippling emotional breakdown"
+    ],
+    "verse_ref_regex": "\\b(Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Psalms?|Proverbs|Isaiah|Jeremiah|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Hebrews|James|Peter|Revelation)\\s+(\\d+)\\s*:\\s*(\\d+)\\b",
+    "question_marks": ["?"]
+  }
+}

@@ -1,0 +1,17 @@
+dimensions:
+  - id: human_warmth
+    name: Authentic Pastoral Warmth & Rhythm
+    weight: 0.30
+    criteria: Reads like lucid, unhurried human prose with zero AI clichés or robotic checklists.
+  - id: fuel_fidelity
+    name: Grounded Fuel Fidelity
+    weight: 0.30
+    criteria: Honors verified OIA insights and Stage 1.3a/1.3b boundaries with zero fabricated verses or forced sentimentality.
+  - id: micro_move_craft
+    name: Seamless Craft Execution
+    weight: 0.25
+    criteria: Internalizes matched micro-moves naturally without leaking meta-instructions.
+  - id: reflective_depth
+    name: Openness & Prayerful Resonance
+    weight: 0.15
+    criteria: Ends with a searching open question and unhurried prayer, zero preachiness.

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lamellar-pack-tacit"
+dynamic = ["version"]
+description = "Tacit knowledge distillation and deterministic anti-copy style-transfer plate for Lamellar."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "Lamellar Authors"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/lamellar26/lamellar-pack-tacit"
+Source = "https://github.com/lamellar26/lamellar-pack-tacit"
+
+[tool.setuptools]
+py-modules = ["pack"]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tacitcore*"]
+
+[tool.setuptools.data-files]
+"share/lamellar-pack-tacit" = ["pack.json"]
+
+[tool.setuptools.dynamic]
+version = {attr = "tacitcore.__version__"}

@@ -1,0 +1,24 @@
+default_archetype: structural_wonder
+max_micro_moves: 3
+rules:
+  - id: R01_gospel_collision
+    priority: 100
+    when:
+      divine_signal: true
+      human_signal: true
+    select: grace_meets_fragility
+    preferred_moves:
+      - MM01_honest_tension_first
+      - MM02_inline_parenthetical_gloss
+    inject_directives:
+      - Meet the passage's verified Stage 1.3b human tension directly with Stage 1.3a costly grace.
+  - id: R02_structural_default
+    priority: 50
+    when:
+      divine_signal: false
+      human_signal: false
+    select: structural_wonder
+    preferred_moves:
+      - MM02_inline_parenthetical_gloss
+    inject_directives:
+      - Strictly enforce both Stage 1.3a anti-eisegesis and Stage 1.3b anti-psychologizing locks.

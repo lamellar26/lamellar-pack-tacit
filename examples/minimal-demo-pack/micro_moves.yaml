@@ -1,0 +1,21 @@
+micro_moves:
+  - id: MM01_honest_tension_first
+    category: opening_turn
+    target_slot: scripture_turn
+    when:
+      has_tensions: true
+    instruction: Acknowledge what feels jarring or counterintuitive on the surface before unveiling the deeper textual turn.
+    anti_pattern: Do not smooth over real tension with flat slogans.
+  - id: MM02_inline_parenthetical_gloss
+    category: readability
+    target_slot: scripture_turn
+    when:
+      has_historical_or_orig_term: true
+    instruction: Weave historical context or original-word nuance naturally into flowing prose in one crisp clause.
+    anti_pattern: Do not stall the flow with academic dictionary lectures.
+  - id: MM03_concrete_opening
+    category: opening_turn
+    target_slot: hook_scene
+    when: {}
+    instruction: Start with one tangible lived moment and enter the passage's central tension within three sentences.
+    anti_pattern: Avoid grand, abstract sermon introductions.

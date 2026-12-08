@@ -1,0 +1,48 @@
+archetypes:
+  - id: grace_meets_fragility
+    name: Grace Meets Fragility
+    description: Name real human vulnerability honestly first, unfold the textual contrast, anchor hope in God's costly character, and close with an open reflection question and brief prayer.
+    base_words: [220, 480]
+    slots:
+      - id: hook_scene
+        label: Lived Tension Opening
+        required: true
+        base_words: [40, 100]
+        purpose: Open with a concrete, recognizable human tension directly resonant with the passage.
+      - id: scripture_turn
+        label: Close Reading & Contrast
+        required: true
+        base_words: [80, 180]
+        purpose: Unfold the fuel's verified observations, historical context, and counterintuitive insight.
+      - id: father_heart_anchor
+        label: Divine Character Anchor
+        required: true
+        base_words: [60, 130]
+        purpose: Present text-grounded divine mercy, covenant faithfulness, or costly love without sentimentality.
+      - id: reflective_prayer
+        label: Reflection & Brief Prayer
+        required: true
+        base_words: [40, 100]
+        purpose: Leave one searching open reflection question (?) followed by a calm 2-3 sentence prayer.
+    forbidden_moves:
+      - Never open with generic modern-life clichés
+  - id: structural_wonder
+    name: Sovereign Order & Rhythm
+    description: Honor structural, legal, or wisdom texts calmly without fabricating emotional drama, illuminating how concrete boundaries express sovereign order.
+    base_words: [200, 450]
+    slots:
+      - id: hook_scene
+        label: Everyday Rhythm Opening
+        required: true
+        base_words: [40, 95]
+        purpose: Open with the everyday tension between relentless busyness and sacred boundaries.
+      - id: scripture_turn
+        label: Structural Close Reading
+        required: true
+        base_words: [90, 190]
+        purpose: Trace the passage's repeated words, concrete boundaries, and OIA insight clearly.
+      - id: reflective_prayer
+        label: Reflection & Quiet Prayer
+        required: true
+        base_words: [45, 100]
+        purpose: Ask one concrete open reflection question (?) and close with a quiet, grounded prayer.

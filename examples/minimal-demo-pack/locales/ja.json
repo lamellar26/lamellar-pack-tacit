@@ -1,0 +1,40 @@
+{
+  "lang": "ja",
+  "display_name": "Japanese (ja)",
+  "length_metric": "cjk_chars",
+  "length_scale": 1.85,
+  "script_guard": null,
+  "ai_cliche_blacklist": [
+    "現代社会において",
+    "忙しい現代社会の中で",
+    "まとめると",
+    "言うまでもなく",
+    "パフォーマンス評価",
+    "ステークホルダー"
+  ],
+  "meta_leak_blacklist": [
+    "これは単なる例えにすぎません",
+    "スクリプトとして読まないでください"
+  ],
+  "constitutional_overrides": [
+    {
+      "id": "no_preachy_imperative",
+      "source": "bibleome_gate5",
+      "patterns": [
+        "しなければなりません",
+        "すべきです",
+        "必ず従ってください"
+      ]
+    }
+  ],
+  "grounding_guards": {
+    "forced_love_patterns": [
+      "神はあなたを無条件に抱きしめています"
+    ],
+    "forced_trauma_patterns": [
+      "幼少期の深いトラウマ",
+      "深刻な心理的トラウマ"
+    ],
+    "question_marks": ["？", "?"]
+  }
+}

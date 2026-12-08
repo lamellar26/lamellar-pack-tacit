@@ -1,0 +1,15 @@
+{
+  "pack_id": "minimal-demo-pack",
+  "version": "0.2.0-nlang",
+  "domain": "demo",
+  "default_locale": "en",
+  "supported_locales": ["en", "zh-HK", "ja"],
+  "fuel_adapter": "oia_v10",
+  "distilled_at": "2026-12-08",
+  "sanitization_audit": {
+    "passed": true,
+    "verbatim_hits": 0,
+    "pii_hits": 0,
+    "reviewed_by": "synthetic_demo"
+  }
+}
