@@ -20,7 +20,7 @@ from .schema import validate_tacit_pack_dir
 CPU_EMBED_URL = "http://127.0.0.1:11436/api/embeddings"
 CPU_EMBED_MODEL = "bge-m3"
 
-# WhatsApp line header: e.g. "4/8/2020 09:51 - XYZAmy陳: ..."
+# WhatsApp line header: e.g. "4/8/2020 09:51 - Author: ..."
 _WA_MSG_RE = re.compile(r"^(\d{1,2}/\d{1,2}/\d{4}\s+\d{1,2}:\d{2})\s+-\s+([^:]{1,40}):\s*(.*)$")
 _URL_RE = re.compile(r"https?://\S+", re.I)
 _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
