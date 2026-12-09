@@ -1,6 +1,6 @@
 {
   "name": "tacit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "requires_core": "0.2.12",
   "description": "FDE Tacit Knowledge Plate (3-tier pyramid: macro archetypes, micro-moves, style guards + constitutional override + 12-gram anti-copy gate). Distills structure and heuristics without retaining source prose."
 }
