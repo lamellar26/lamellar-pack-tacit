@@ -35,7 +35,27 @@ _RAW_SIMP_CANDS = (
     "颇颈频颗题额颜愿颠风飘飞饥饭饮饰饱饲饶饺饼养饵餐驱驳驴驶驼驾骂骄验骏骑骗骚骤"
     "鱼鲁鲜鲤鲸鸟鸡鸣鸦鸭鸿鹅鹊鹏鹰麦齐齿龄龙龟"
 )
-ZH_SIMPLIFIED_STRICT: frozenset[str] = frozenset(ch for ch in _RAW_SIMP_CANDS if not _is_big5(ch))
+def _build_zh_simplified_strict() -> frozenset[str]:
+    """Build complete unambiguous Simplified-Chinese detection set (OpenCC non-Big5 + safe Big5 collisions)."""
+    s: set[str] = {ch for ch in _RAW_SIMP_CANDS if not _is_big5(ch)}
+    s.update("体与并确儿么万当会欢劝观权归圣灵礼双发号听声处备没终争则带杀条总数结将写桩纠凭")
+    try:
+        import opencc
+        s2t = opencc.OpenCC("s2t")
+        t2s = opencc.OpenCC("t2s")
+        for cp in range(0x4E00, 0x9FFF + 1):
+            ch = chr(cp)
+            if _is_big5(ch):
+                continue
+            t = s2t.convert(ch)
+            if len(t) == 1 and t != ch and t2s.convert(t) == ch:
+                s.add(ch)
+    except Exception:
+        pass
+    return frozenset(s)
+
+
+ZH_SIMPLIFIED_STRICT: frozenset[str] = _build_zh_simplified_strict()
 
 _PII_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("email", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),

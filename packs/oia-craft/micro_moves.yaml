@@ -1,0 +1,1504 @@
+micro_moves:
+- id: CM01_verb_subject_voice_shift
+  category: craft_core
+  target_slot: observations
+  lens_input: verb_voice_shift_table
+  when: {}
+  instruction: 'STEP 1: Inspect the verse-by-verse subject, person, and verb-stem table. STEP 2: Spot where the
+    active agent changes, where God speaks vs stays silent, or where active voice abruptly turns passive/reflexive
+    (e.g., Niphal/Hithpael). STEP 3: Explain how that grammatical shift redistributes responsibility or authority
+    in the scene. Check also for divine-permission passives in apocalyptic judgment (''was given to him/it''), systematically
+    passive protagonists in narratives (e.g., Esther), first-person narrator pronoun shifts (''they'' to ''we''
+    in Acts), command-to-execution aspect mirroring (Exod 25-31 vs 35-40), and whether imprecatory psalms transfer
+    vengeance away from 1st-person self-retaliation. In Gospel parables, check Greek present imperative (continuous/persistent
+    action, e.g., Luke 11:9) vs aorist imperative, and contrast impersonal agency subjects (''the land produced
+    plentifully'', Luke 12:16) against possessive 1st-person monologues.'
+  anti_pattern: Do not merely list grammar labels without explaining how the shift alters agency or focus.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction) + SRC-BK06 (L3, L7, L9) + SRC-BK07 (L4, L10) + SRC-BK10
+      (Ch.8) + SRC-BK11 (Ch.11) + SRC-BK12 (Ch.11)
+    detail: 2026-12-11 audit of 15 qwen4-35b OIA passages (Num 27:4 Niphal passive, Num 29:9 2p imperative drop,
+      Num 31:13-20 divine silence).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM02_leitwort_semantic_pivot
+  category: craft_core
+  target_slot: observations
+  lens_input: leitwort_pivot_cards
+  when: {}
+  instruction: 'STEP 1: Take the highest-signal repeated root (Leitwort) from the pivot card. STEP 2: Compare its
+    first occurrence against its final occurrence in the passage — has its referent, legal status, or emotional
+    valence flipped? STEP 3: Frame the passage''s arc around that semantic pivot. Guard against synonym-variation
+    false positives by checking author-level idiolect interchangeability first (e.g., agapao vs phileo in John 21:15-17
+    are stylistic variants in John), while rescuing intra-book lemma bridges erased by split target glosses (e.g.,
+    tithemi/kolpos/meno).'
+  anti_pattern: Never stop at reporting 'word X appears N times' without tracing how its meaning or target evolves
+    across the unit.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction) + SRC-BK09 (Ch.10, 13-15, 21)
+    detail: 2026-12-11 audit of 15 qwen4-35b OIA passages (Num 35 manslayer legal pivot, Deut 5 servant identity
+      reversal).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM03_expectation_gap_and_silence
+  category: craft_core
+  target_slot: expected_vs_actual_gap
+  lens_input: absence_signals
+  when: {}
+  instruction: 'STEP 1: Ask what a reader naturally expects next given ancient convention or earlier verses, and
+    audit negative selection (what the author deliberately omits). STEP 2: Check where the text withholds that expected
+    element or reverses it, distinguishing publicly verifiable implicit clues from speculative hidden codes. STEP
+    3: Highlight what the textual silence itself forces the reader to confront without inventing unspoken psychology.
+    Watch for deliberate grammatical object-omission on mental verbs (e.g., objectless episteusen in John 20:8 creating
+    interpretive openness), abrupt zero-emotion scene cutoffs (John 18:27), and sovereign-timing narrative delays
+    (refusing immediate human urgency to assert protagonist control over timing, e.g., John 11:6).'
+  anti_pattern: Do not fill textual silences with speculative inner thoughts, secret codes, or smooth away jarring
+    reversals.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction) + SRC-BK01 (Ch.5-6) + SRC-BK09 (Ch.1, 7, 11, 18, 20-21)
+    detail: 2026-12-11 15-passage OIA audit (Num 24:25 silent parting, Num 31:13-20 post-war impurity); v0.3.0 enhanced
+      with Ch.5-6 negative-selection audit and publicly verifiable implicit clues (implicit != hidden code).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM04_camera_zoom_spatial_arc
+  category: craft_core
+  target_slot: observations
+  lens_input: spatial_zoom_arc
+  when: {}
+  instruction: 'STEP 1: Read the ordered sequence of places, scales, or body/architectural loci across the verses.
+    STEP 2: Identify the zoom direction (cosmic -> local, camp -> single tent, inner heart -> city gates). STEP
+    3: Show how that spatial trajectory mirrors the passage''s thematic movement.'
+  anti_pattern: Do not treat place names or physical loci as random background scenery when they form an intentional
+    progression.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction)
+    detail: 2026-12-11 audit of 15 qwen4-35b OIA passages (Deut 3:24-25 heaven/earth -> Jordan/Lebanon, Deut 6:5-9
+      heart -> house -> hand/forehead -> doorposts/gates).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM05_parallel_three_column_diff
+  category: craft_core
+  target_slot: observations
+  lens_input: parallel_three_column_diff
+  when:
+    has_parallel_passage: true
+  instruction: 'STEP 1: Inspect the 3-column parallel diff (only in parallel / only in current / substituted motive
+    or term) — whether inter-code law, synoptic Gospels, ANE legal foils, or prophetic covenant echoes. STEP 2:
+    Foreground the sharpest editorial shift directly in at least ONE `theses` or `tensions` item (not merely inside
+    `allusion_notes`) WITHOUT harmonizing away distinctive framing. STEP 3: Contrast how different traditions interpret
+    why the parallel text reshaped the wording for its audience. In synoptic and OT parallel books (Chronicles vs
+    Samuel-Kings, Isaiah 36-39 vs 2 Kings 18-20), avoid modern ''plagiarism'' or ''whitewashing'' labels; check
+    how each author''s vertical thematic cluster drives detail expansion or compression, do not infer ignorance
+    from an omitted event if its motif appears elsewhere, and compare intra-book triple retellings across shifting
+    audiences (e.g., Acts 9, 22, 26). Apply slot-by-slot parallel diff intra-textually across serial episodes of
+    the same form within one book (e.g., John 2:1-11 vs 4:46-54 vs 5:1-18 showing deliberate slot subversion), and
+    refuse harmonizing parallel Gospels into a composite mosaic (e.g., conflating chronology or ''Seven Last Words''
+    across distinct narratives).'
+  anti_pattern: Do not harmonize away synoptic or inter-code differences by blending details together, or bury major
+    rationale shifts inside an allusion footnote.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction) + SRC-BK01 (Ch.7, Ch.9-10) + SRC-BK06 (L6, L7, L10)
+      + SRC-BK07 (L2, L3, L4) + SRC-BK09 (Ch.5, 13, 18-20)
+    detail: 2026-12-11 Deut 5 vs Exod 20 Sabbath-motive audit; v0.3.0 expanded with Ch.7 anti-harmonizing synoptic
+      comparison, Ch.9 ANE legal foils, and Ch.10 condensed Mosaic covenant echoes.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM06_list_anomaly_interruption
+  category: craft_core
+  target_slot: observations
+  lens_input: list_anomaly_detector
+  when:
+    genre_in:
+    - list
+    - census
+    - itinerary
+    - border
+    - genealogy
+  instruction: 'STEP 1: Locate the exact verse(s) flagged as breaking the repetitive list formula (e.g., sudden
+    death notice or crisis note). STEP 2: Pair that interruption with the list''s opening and closing geographical/genealogical
+    anchors. STEP 3: Honor the silence of the remaining bare entries honestly.'
+  anti_pattern: Never fabricate hidden drama for silent stations or skip over the one narrative interruption embedded
+    in a census/itinerary.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction)
+    detail: 2026-12-11 audit of 15 qwen4-35b OIA passages (Num 26:61 Nadab & Abihu interruption, Num 33:14 Rephidim
+      water-crisis interruption).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM07_alternative_wording_spotlight
+  category: craft_core
+  target_slot: theses
+  lens_input: rare_lexical_spotlight
+  when: {}
+  instruction: 'STEP 1: Pick 1 rare, unexpected, or culturally loaded term from the lexical spotlight and strip
+    away modern religious pre-assumptions (e.g., modern connotations of ''flesh'' or ''fool''). STEP 2: Select ONLY
+    the single semantic slice supported by this context (recognizing ancient euphemisms and avoiding dictionary-overload),
+    and do NOT manufacture false contrasts between paired synonyms inside synonymous Hebrew poetic parallelism.
+    STEP 3: Anchor one thesis in what nuance this specific word introduces over plainer alternatives without folk
+    etymology.'
+  anti_pattern: Never rely on folk etymologies, stack every dictionary sense into one verse, or invent artificial
+    distinctions between synonymous poetic cola.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction) + SRC-BK01 (Ch.1-2, Ch.11)
+    detail: 2026-12-11 Num 34:2 (H5307 fall-to-lot) & Num 30:11 etymology audit; v0.3.0 enhanced with Ch.1-2 pre-assumption
+      stripping, single semantic slice, euphemism recognition, and Ch.11 synonymous-parallelism interlock.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM08_inner_mechanism_bridge
+  category: craft_core
+  target_slot: rationalization_in_text
+  when: {}
+  instruction: 'STEP 1: Enforce boundary checks before drafting applications: (a) a modern application cannot contradict
+    what the original audience could have understood; (b) narrative description or a one-off crisis exception is
+    NOT automatically universal prescription; (c) separate durable ethical principles from culture-bound outer symbols,
+    institutional distance, and concern-domain mismatch (e.g., do not swap a moral-holiness argument for generic
+    physical wellness); (d) verify original addressee status and test comparable situations via reductio substitution.
+    STEP 2: Map the concrete inner rationalization, false security, or ethical tension to varied modern life arenas
+    without moralizing or promising trouble-free prosperity. STEP 3: Close each application with one crisp, varied
+    reflection question (<=45 CJK chars / <=28 EN words).'
+  anti_pattern: Do not jump from an ancient command or descriptive event to 'we must obey', soften jarring texts
+    via redefinition, repeat identical 'Someone who...' openings, or promise guaranteed earthly immunity from suffering.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction) + SRC-BK01 (Ch.1, Ch.4-6, Ch.11) + SRC-BK02 (Preface
+      & Part I Ch.4, Part III Ch.23, 28, 30, 32)
+    detail: 2026-12-11 15-passage OIA audit; v0.3.0 upgraded with Ch.4 four-check cross-cultural bridge & comparable-situation
+      test, Ch.5-6 descriptive != normative gate, and Ch.11 anti-prosperity-guarantee guard. v0.4.0 sharpened with
+      text-capacity bounds, reductio substitution test, concern-domain mismatch guard, addressee status audit, and
+      anti-exception-universalizing.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM09_psalm_parallelism_and_turn
+  category: craft_expansion
+  target_slot: observations
+  lens_input: psalm_form_lookup
+  when:
+    genre_in:
+    - poetry
+    - psalm
+    - oracle
+    - prophecy
+    - prophetic_lawsuit
+  instruction: 'STEP 1: Audit pragmatic direction first — Psalms are primarily human prayers/songs addressed to
+    God rather than systematic doctrinal treatises; treat the whole psalm as a literary unit and align its structure
+    with its classic form (lament 6-part, thanksgiving 5-part, hymn, royal/enthronement, trust, etc.). STEP 2: Classify
+    parallelism (synonymous/antithetical/synthetic) — reading synonymous cola as ONE unified composite thought rather
+    than splitting paired words into two actions — and pinpoint emotional/addressee turns plus hyperbole. STEP 3:
+    For imprecatory or extreme lines, distinguish surface addressee from God as true hearer, link to covenant curse
+    language, calibrate lexical range (e.g., covenantal ''hate'' as rejection), and keep the primary historical/liturgical
+    horizon prior to later canonical echoes. Apply sharpening parallelism (''A, and what is more B'') so line B
+    specifies line A rather than merely repeating it, spot descending ironic parallelism (e.g., ox -> donkey ->
+    Israel in Isa 1:3), and verify strophic boundaries via opening/closing inclusios and stanza-linking catchwords.'
+  anti_pattern: Do not turn poetic hyperbole into literal doctrinal proof-texts, split synonymous cola into artificial
+    sub-actions, harmonize away imprecatory tension cheaply, or reverse historical horizon and later typology.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.11) + SRC-BK06 (L1, L6, L7)
+    detail: '2026-12-11 distilled from Ch.11: pragmatic direction audit (prayer to God vs doctrine), anti-splitting
+      synonymous cola, 7 psalm forms & whole-unit structure, and 4-step imprecatory analysis (wisdom split into
+      CM18).'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM10_prophetic_courtroom_and_irony
+  category: craft_expansion
+  target_slot: observations
+  lens_input: prophetic_oracle_boundary_and_form_lens
+  when:
+    genre_in:
+    - prophecy
+    - prophetic_lawsuit
+  instruction: 'STEP 1: Check oracle boundaries first via messenger formulas and speaker/addressee shifts (never
+    assume modern chapter breaks equal oracle boundaries), and anchor the passage in its near-historical horizon
+    (Assyrian/Babylonian/Persian crisis) before tracing distant eschatological perspective compression. STEP 2:
+    Identify the specific prophetic speech form (covenant lawsuit rib, woe oracle hoy, salvation promise, or war
+    oracle) and map how accusations/sanctions echo Mosaic covenant blessings/curses (Lev 26, Deut 28) or condensed
+    Decalogue clusters. STEP 3: Expose prophetic irony turning quoted slogans upside down, decode apocalyptic-style
+    metaphors for historical events via in-text keys, and read poetic oracles with parallelism discipline. Cross-check
+    prophetic superscriptions against Kings/Chronicles regnal baselines (e.g., peak prosperity booms) and patronymics
+    to disambiguate royal homonyms; flag inverted liturgical/doxological motifs turned into judgment (e.g., Amos
+    9:2-4 inverting Ps 139) and quoted inner monologues exposing technical legality masking exploitation.'
+  anti_pattern: Do not skip the prophet's original near-historical horizon straight into modern end-time predictions,
+    treat modern chapter boundaries as infallible oracle divisions, or flatten prophetic irony into generic moralism.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.10) + SRC-BK06 (L1, L4, L5)
+    detail: '2026-12-11 distilled from Ch.10: oracle-boundary segmentation, 4 prophetic speech forms (rib/hoy/promise/war),
+      Mosaic covenant blessing/curse echoes, near-historical priority, and perspective compression.'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM11_epistle_connector_and_diatribe
+  category: craft_expansion
+  target_slot: observations
+  lens_input: epistle_structure_and_skew_lens
+  when:
+    genre_in:
+    - epistle
+    - discourse
+  instruction: 'STEP 1: Treat the epistle as one half of a real ''phone call'' (task theology): scan the 6 ancient
+    letter elements for deliberate omissions, reconstruct the recipients'' concrete occasion strictly from textual
+    clues (separating evidence from background inference), and note topic-shift markers (e.g., peri de) or pronoun
+    cliffs. STEP 2: Trace paragraph-by-paragraph argument flow via logical connectors (gar/oun/alla), Greek genitive
+    functions, dual-attachment modifiers, and a 3-step unquoted opponent slogan check (book-wide contradiction +
+    immediate ''but'' qualifier + paired rebuttal — noting partial agreement plus love/conscience limits and targeted
+    rhetorical hyperbole). STEP 3: Track shifting metaphors for target consistency, anchor embedded A-B-A'' hymn/praise
+    interludes back to surrounding disputes, and present major interpretive traditions via steelman symmetry.'
+  anti_pattern: Do not detach imperatives from indicatives, confuse a quoted opponent slogan with the author's view,
+    read one metaphor's corporate target onto an unrelated individual verse, or translate every Greek genitive as
+    ownership.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.2-3) + SRC-BK02 (Part I Ch.4, 6 & Part III Ch.28, 29, 31)
+    detail: '2026-12-11 distilled from Ch.2-3: 6 ancient letter elements, one-sided phone-call occasion reconstruction
+      with evidence boundary, paragraph argument flow, metaphor target consistency, hymn pragmatic role, and Greek
+      genitive functions. v0.4.0 added 3-step unquoted opponent slogan identification, partial-agreement qualifier,
+      targeted hyperbole guard, cross-chapter seam check, and A-B-A'' hymn-sandwich re-anchoring.'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM12_gospel_question_and_synoptic_lens
+  category: craft_expansion
+  target_slot: theses
+  lens_input: parallel_three_column_diff
+  when:
+    genre_in:
+    - gospel
+  instruction: 'STEP 1: Read on BOTH axes — Vertically (distinguish Jesus'' original first-century setting & specific
+    audience — disciples, crowds, or opponents — from the Evangelist''s editorial placement, selection, omission,
+    or sandwich framing) and Horizontally (compare synoptic parallels to illuminate each Evangelist''s distinctive
+    emphasis without harmonizing details into a composite blend). STEP 2: Identify the exact rhetorical form (hyperbole,
+    irony, pronouncement story, counter-question, symbolic action) so vivid rhetoric is neither flattened into wooden
+    literalism nor detached from its context. STEP 3: Keep miracles and ethical demands anchored in the first-century
+    Jewish kingdom-announcement horizon, presenting diverse scholarly/confessional views fairly.'
+  anti_pattern: Do not harmonize away an Evangelist's distinctive framing, ignore whether Jesus is addressing opponents
+    vs disciples, or woodenly literalize hyperbolic sayings.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.7)
+    detail: '2026-12-11 distilled from Ch.7: horizontal synoptic comparison (anti-harmonizing) + vertical double
+      historical context & editorial framing + rhetorical spectrum (hyperbole/irony/pronouncement stories) + audience
+      audit (parables split into CM16).'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM13_epistemic_limits_and_cruces
+  category: craft_book_distilled
+  target_slot: tensions
+  lens_input: ancient_units_and_variants
+  when: {}
+  instruction: 'STEP 1: When translation divergences or textual variants appear, explicitly grade whether the variant
+    alters the passage''s core argument (neither hiding variants nor exaggerating minor differences). STEP 2: For
+    recognized interpretive cruces where shared oral background is lost, separate ''uncertain historical detail''
+    from ''clear rhetorical function in the argument'', and lay out major competing solutions with balanced pros/cons
+    and contextual fit. STEP 3: Enforce task-theology humility — affirm only what the text actually states and refuse
+    anachronistic proof-texting on questions the original text never addressed. Apply the Flanking-Thesis Rescue
+    Procedure: bracket disputed micro-cruces (e.g., 1 Thess 4 rapture mechanics, 1 Pet 3 spirits in prison) and
+    anchor the passage''s primary pastoral point in the unambiguous clauses flanking it. Practice date-agnostic
+    exegesis by separating disputed dating/authorship hypotheses from text-internal meaning, guard against single-keyword
+    audience fallacies, and respect genealogy telescoping (no strict age-summing chronology). Run a textual-criticism
+    gate before mapping macro-narrative architecture (e.g., note major textual disputes like John 7:53-8:11 before
+    structuring chs. 7-10), and treat prophetic prose-vs-poetry lineation as a spectrum across editions rather than
+    basing claims solely on modern English typography.'
+  anti_pattern: Never fabricate certainty for lost ancient customs, hide real translation/manuscript splits, or
+    press an incidental remark into a modern systematic proof-text.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.2-4 & Appendix) + SRC-BK06 (L3, L6, L10) + SRC-BK07 (L3, L6, L8, L9) + SRC-BK08 (Ch.1,
+      Ch.4, Ch.5) + SRC-BK09 (Ch.7-8)
+    detail: 2026-12-11 distilled from Ch.2 (translation divergence & variant impact grading), Ch.3 (4-step interpretive-crux
+      humility), Ch.4 (task-theology epistemic brakes), and Appendix (multi-option pros/cons adjudication).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM14_narrative_three_level_and_implicit_map
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: descriptive_vs_imperative_ratio
+  when:
+    genre_in:
+    - narrative
+  instruction: 'STEP 1: Locate the episode across three nested horizons — the local scene''s complete plot arc,
+    the book/Israelite historical middle arc, and the wider canonical story — evaluating the narrative as a whole
+    rather than atomized single verses. STEP 2: Map explicit narrator verdicts separately from publicly verifiable
+    implicit clues (character oaths, Torah echoes, genealogical frames, era contrasts), recognizing narratives primarily
+    illustrate principles taught explicitly elsewhere. STEP 3: Audit for classic narrative misreadings — refuse
+    allegorizing, false cross-verse combination, softening awkward texts via redefinition, forced moralizing, or
+    treating character actions as automatic models.'
+  anti_pattern: Do not atomize a story into detached proof-verses, assume human protagonists are moral heroes, invent
+    hidden allegorical codes, or force a moralistic lesson onto every historical detail.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.5)
+    detail: '2026-12-11 distilled from Ch.5: 3-level nested narrative horizons, whole-plot priority, explicit vs
+      publicly verifiable implicit clues, descriptive != prescriptive discipline, and 8 narrative misreading exclusions.'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM15_historical_precedent_and_intent_filter
+  category: craft_book_distilled
+  target_slot: theses
+  lens_input: acts_progression_anchor
+  when:
+    genre_in:
+    - acts
+    - historical_precedent
+  instruction: 'STEP 1: Anchor the episode in the book''s macro-progression (e.g., Luke''s six panels marked by
+    summary refrains in Acts 6:7, 9:31, 12:24, 16:5, 19:20) — ask ''What happened?'' then ''Why did the author include
+    this turning point here?'' STEP 2: Separate the author''s primary theological/narrative intent from incidental
+    historical details (auditing what the author omits or leaves unstandardized across episodes). STEP 3: When evaluating
+    historical precedent, check whether the wider canon shows a single repeatable pattern or diverse variations,
+    clearly distinguishing ''descriptive/normal'' from ''mandatory/normative'' and presenting competing ecclesial
+    traditions fairly in `tensions`.'
+  anti_pattern: Never elevate an incidental narrative detail or single unstandardized episode into a universal church
+    law without checking authorial intent and canonical pattern, nor impose one denomination's polity/liturgy verdict.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.6)
+    detail: '2026-12-11 distilled from Ch.6: What-then-Why 6-panel Acts progression, negative-selection audit, primary
+      authorial intent vs incidental detail, and normal-vs-normative screening (sectarian liturgy verdicts excluded).'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM16_parable_reference_points_and_twist
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: parable_metadata_signal
+  when:
+    genre_in:
+    - parable
+  instruction: 'STEP 1: Identify the parable''s subtype (story parable, everyday similitude, epigram, or quasi-allegory)
+    and honor the ''Kingdom of God is like...'' grammar as referring to the WHOLE scenario''s dynamic, never just
+    the first noun; when parables form a multi-parable suite (e.g., Luke 15), read the entire suite together without
+    truncating the closing climax. STEP 2: Lock onto ONLY the 2-3 core ''points of reference'' that drew original
+    hearers into the story, and spotlight the unexpected cultural twist (or final-unit length-spike and formula
+    break) that subverts expectations — refusing item-by-item allegorical decoding of props. STEP 3: Trace how distinct
+    audience groups present (critics vs marginalized) heard the call to response; if original context is absent,
+    reconstruct the target audience from the ending''s focus and compare how the Evangelist re-aims the parable
+    in its current placement. Audit compressed dative openings (''the kingdom is like...'' comparing the whole scenario,
+    not the first noun), track object-to-subject framing-question inversions (Luke 10:29 ''who is my neighbor''
+    -> 10:36 ''who proved a neighbor'') and prejudice circumlocutions (10:37 avoiding the word ''Samaritan''), enforce
+    single-point suppression (''like a thief'' = suddenness only), and respect text-explicit decoding keys (Matt
+    13:37-39) without inventing extra prop allegories.'
+  anti_pattern: Do not allegorize every secondary prop into hidden theological symbols, equate the kingdom solely
+    with the opening noun, or flatten an arrestingly subversive story into a bland one-line moral.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.8) + SRC-BK02 (Part I Ch.1) + SRC-BK10 (Ch.1-4, Ch.6) + SRC-BK11 (Ch.8-9, Ch.16) + SRC-BK11
+      (Preface) + SRC-BK12 (Ch.8-9, Ch.16)
+    detail: '2026-12-11 distilled from Ch.8: 4 parable subtypes, whole-scenario ''Kingdom of God is like'' rule,
+      2-3 core reference points (anti-allegory), subversive cultural twist, and ending-reconstructed audience for
+      contextless parables. v0.4.0 added multi-parable suite reading (shared opening trigger, formula escalation,
+      and closing formula-break climax anti-truncation).'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM17_law_covenant_form_and_paradigm
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: law_clause_syntax_lens
+  when:
+    genre_in:
+    - law
+    - ritual
+    - case_law
+  instruction: 'STEP 1: Locate the unit within the ancient Near Eastern suzerainty covenant framework (preamble,
+    historical prologue, stipulations, witnesses, blessings/curses, deposition) rather than treating it as an isolated
+    legal rule. STEP 2: Use the syntax lens to distinguish unconditional ''apodictic'' commands from conditional
+    ''casuistic'' case laws (''if... then...''), unpacking trigger condition, directly obligated party, and indirectly
+    protected beneficiary. STEP 3: Read concrete statutory examples (specific crops, disabilities, pledges) as representative
+    PARADIGMS illustrating broader justice/protection ethics rather than exhaustive loophole-prone codes, naming
+    the original Israelite audience clearly before comparing cross-tradition views on contemporary application.
+    Compare consecutive casuistic sub-clauses to isolate the exact ethical variable (e.g., known vs unknown goring
+    ox, Exod 21:35-36), verify whether seemingly harsh statutes function as restraint ceilings capping escalation
+    (lex talionis) and prioritizing human life over property, observe that Hebrew law interleaves moral, ritual,
+    and civil clauses rather than slicing them into three watertight buckets, and note deliverance narrative (Haggadah)
+    preceding covenant stipulations (Halakhah). Notice when prophetic texts adjudicate tension between two intra-Torah
+    legal paradigms — e.g., Ezekiel 18 invoking civil individual culpability (Deut 24:16) against generational treaty-curse
+    solidarity (Exod 20:5) and expanding priestly clean/unclean categories into a civic-cultic ethics checklist.'
+  anti_pattern: Do not read paradigmatic ancient case laws as exhaustive literal codes, skip the original Israelite
+    covenant audience, or hardcode a single sectarian verdict on Old-to-New Covenant continuity.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.9) + SRC-BK06 (L3) + SRC-BK08 (Ch.4, Ch.5)
+    detail: '2026-12-11 distilled from Ch.9: ANE suzerainty covenant 6-part framework, apodictic vs casuistic syntax
+      & recipient breakdown, paradigmatic reading of concrete examples, and ANE legal comparison (single covenant-discontinuity
+      verdict excluded).'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM18_wisdom_subgenre_and_speaker_frame
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: wisdom_speaker_and_frame_guard
+  when:
+    genre_in:
+    - wisdom
+    - proverb
+    - job
+    - ecclesiastes
+    - song
+  instruction: 'STEP 1: Classify the exact wisdom subgenre and anchor the passage inside its book-wide frame — Proverbs
+    (memorable prudential maxims/principles, NOT unconditional legal guarantees; balance against other proverbs
+    and translate ancient cultural vehicles); Job (audit the exact speaker — Job, Eliphaz/Bildad/Zophar, Elihu,
+    or YHWH — against God''s closing verdict in Job 42:7, NEVER citing the three friends'' retribution claims as
+    endorsed divine truth); Ecclesiastes (track the ''under the sun'' finite/foil horizon against the epilogue 12:13-14);
+    Song of Songs (read vivid impressionistic love hyperbole at its primary marital-lyric level first, resisting
+    ungrounded ''totality transfer'' allegorizing). STEP 2: Verify moral/volitional semantics of wisdom terms (''fool'',
+    ''heart'', ''wisdom'') rather than modern IQ notions. STEP 3: Present classic canonical/allegorical or authorship
+    debates neutrally in `tensions`. Frame Proverbs (ordinary order), Job (anomalous suffering), and Ecclesiastes
+    (ephemeral uncontrollability) as three complementary horizons rather than doctrinal contradictions; distinguish
+    descriptive social observations in proverbs (e.g., Prov 21:14 on secret bribes) from moral endorsements; map
+    Job''s multi-voice chorus cleanly; read Song of Songs'' macro-relational fidelity without forced detail-by-detail
+    allegory or flattening; and stitch aphoristic epistle maxims (e.g., Jas 1:19-20) to their immediate surrounding
+    verses.'
+  anti_pattern: Never treat a Proverb as an ironclad prosperity guarantee, quote Job's refuted friends as God's
+    own teaching, isolate a cynical Ecclesiastes verse from the book's frame, or overwrite Song of Songs' literal
+    lyric imagery with forced allegory.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.12) + SRC-BK06 (L8, L9) + SRC-BK07 (L9)
+    detail: '2026-12-11 distilled from Ch.12: 4 wisdom subgenres, Proverbs as prudential maxims (non-guarantees),
+      Job speaker authority audit against Job 42:7, Ecclesiastes ''under the sun'' foil frame vs 12:13-14, and Song
+      marital lyric hyperbole anti-totality-transfer (sectarian authorship/allegory verdicts excluded).'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM19_apocalyptic_hybrid_and_whole_vision
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: rev_symbol_and_thlipsis_lens
+  when:
+    genre_in:
+    - apocalyptic
+    - revelation
+  instruction: 'STEP 1: Read through the triple-hybrid lens simultaneously — Epistle (concrete first-century churches
+    facing pressure/compromise), Prophecy (urgent present call & judgment/hope oracle), and Apocalyptic (carefully
+    composed surreal composite imagery and dramatic structure, not necessarily linear chronology). STEP 2: Anchor
+    interpretation in symbols explicitly decoded inside the text itself (e.g., Rev 1:20, 12:9, 17:9, 17:18) and
+    Old Testament apocalyptic roots (Daniel/Ezekiel/Zechariah/Isaiah); grasp the WHOLE vision''s dramatic message
+    rather than decoding every secondary ornament or matching modern newspaper headlines. STEP 3: Distinguish believers''
+    endurance under ''tribulation/suffering'' (thlipsis) from ''divine wrath/judgment'' (orge) aimed at oppressive
+    powers, and present the four major interpretive approaches (Preterist, Historicist, Futurist, Idealist) with
+    balanced steelman symmetry. Apply the Inverse-Confidence Rule on apocalyptic code details (finer speculative
+    decoding carries higher projection risk); anchor obscure visions in the book''s clearer narrative frames (e.g.,
+    Dan 1, 3, 6). In Revelation, recognize the 4+2+[pastoral interlude]+1 septet anatomy, symbol multivalence (e.g.,
+    Rev 17:9-10 seven heads = both hills and kings), true-vs-counterfeit camp parody pairings (Rev 4-5/21 vs 12-13/17),
+    reversed cast-entry vs cast-exit macro-chiasm (chs. 12-17 vs 18-21), and neutral linear vs recapitulation options.
+    Distinguish three prophetic-to-apocalyptic vision tiers: (a) everyday-object/phonetic-pun visions (Amos 7-8,
+    Jer 1), (b) architectural presence-movement vision spines with hedged transcendence (Ezek 1-3 -> 8-11 -> 40-48),
+    and (c) angel-mediated surreal visions requiring an interpreting angel (Zech 1-6, Dan 7).'
+  anti_pattern: Never map symbolic details onto modern geopolitics/technology ('newspaper exegesis'), dissect decorative
+    details into independent secret codes, confuse tribulation with divine wrath, or hardcode a single millennial/preterist/futurist
+    verdict.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.13) + SRC-BK06 (L10) + SRC-BK07 (L10) + SRC-BK08 (Ch.1, Ch.4, Ch.5)
+    detail: '2026-12-11 distilled from Ch.13: triple-hybrid genre (Apocalypse + Prophecy + Epistle), self-decoded
+      symbol anchors, whole-vision focus against newspaper exegesis, thlipsis vs orge separation, and 4-school eschatological
+      steelman symmetry (single preterist/recapitulation verdict excluded).'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM20_translation_bias_and_double_entendre
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: translation_bias_and_pun_guard
+  when:
+    has_translation_bias_or_pun: true
+  instruction: 'STEP 1: Audit traditional/translated wording for four structural distortions — Greek static ontology
+    or body-soul dualism injected into holistic Hebrew terms (e.g., hayah, nephesh), subjective interiorization
+    (pneuma/aletheia), gentle devotional softening of crisis commands (raphah), and conflated or softened glosses
+    (qadosh vs tahor; ra disaster/evil) — checking for chain mistranslations that break the passage''s dominant
+    metaphor field. STEP 2: Where an author uses intentional double-entendre to drive a literal-misunderstanding
+    -> elevated-meaning dialogue (e.g., anothen, egeiro, living water), preserve BOTH poles rather than flattening
+    to one sense; restore transliterated proper names ONLY at naming scenes, opening titles, or when a cognate verb
+    echoes in the same passage. STEP 3: Track repeated Leitworter by original lemma rather than split translated
+    surface words, check intra-book author usage frequency first, and verify original gender/number antecedents
+    or single-preposition hendiadys (prep + N1 + kai + N2). Also audit century-old vernacular semantic drift, many-to-one
+    conflation where multiple original lemmas share one translated gloss, verb/preposition ambiguity in isolating
+    target languages, and phenomenological popular language vs modern scientific taxonomy. Also detect euphemistic
+    softening of intense original verbs (e.g., Hebrew radaph ''pursue/chase'' in Ps 23:6), dropped definite articles
+    and plurals in isolating target languages (e.g., ''the mountains'' in Ps 121:1), classic-translation archaic
+    false friends (e.g., 1919 CUV idioms), and Hebrew paronomasia/sound-plays invisible in translation (e.g., qayits/qets
+    in Amos 8:1-2). Check for masked Hebrew form-markers (e.g., hoy H1945 omitted in CUV Isa 55:1; massa double
+    entendre ''oracle/burden''), politeness softening of abrupt vocatives (e.g., gynai in John 2:4), and unpunctuated
+    manuscript sentence-mode or pronoun-antecedent ambiguities (e.g., John 1:3-4, 7:28, 7:38). Recover hidden Semitic
+    substrate wordplays beneath Greek Gospel text (e.g., Aramaic/Hebrew ben ''son'' <-> eben ''stone'' linking son
+    and cornerstone in Matt 21 / Mark 12), recognize Semitic comparative/exclusive idioms (miseo = ''love less''
+    in Luke 14:26; par'' ekeinon = ''rather than the other'' in Luke 18:14), catch pious softening of blunt Greek
+    hapax terms (anaideia ''shamelessness'' in Luke 11:8), and audit same-author cross-chapter gloss consistency
+    (e.g., parakaleo in Luke 15:28 vs 16:25).'
+  anti_pattern: Do not assume traditional devotional wording matches the original semantic field, flatten deliberate
+    Johannine double-entendre into one sense, or invoke folk etymology on routine proper names.
+  provenance:
+    source_type: bible_study_book
+    origin: 'SRC-BK02 (Part II Ch.12-19 & Part III Ch.33, 35) + SRC-BK03 (Ch.2 & Deep-Dive 7, 9) + SRC-BK04 (Method
+      7) + SRC-BK05 (Part II) + SRC-BK06 (L2, L5, L7) + SRC-BK07 (L1, L5) + SRC-BK08 (Ch.1, Ch.2) + SRC-BK09 (Ch.1,
+      2, 7-8) + SRC-BK10 (Ch.1-2, Ch.5, Ch.8-10, Ch.12) + SRC-BK11 (Parables #15, #26)'
+    detail: '2026-12-11 distilled from Ch.12-19, 33, 35: translation dualism/interiorization/softening & chain-mistranslation
+      audit, dominant metaphor coherence, intentional double-entendre preservation, cognate-gated proper-name restoration,
+      same-root split-gloss recovery, and gender/number/hendiadys syntax lock. v0.5.0 added vernacular diachronic
+      drift, many-to-one gloss conflation, and popular-vs-scientific language guard.'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM21_bidirectional_scoping_and_corporate_frame
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: corporate_plural_and_truncation_guard
+  when:
+    has_corporate_or_truncation_signal: true
+  instruction: 'STEP 1: Bracket seemingly blanket promises, generic ethical words (''examine'', ''peace''), or omitted-object
+    idioms (''what lies behind'') from BOTH sides — preceding crisis/command above and following concrete ethical
+    list, parable, or ''therefore'' summary below — verifying whether the omitted referent''s emotional polarity
+    reverses modern intuition (e.g., proud credentials rather than past trauma). STEP 2: Audit 2nd-person plural
+    pronouns (''you all'') and communal markers (church/body/one another) so corporate arbitration or worship-order
+    commands are NOT shrunk into private inner feelings, and restore liturgical/memory-verse truncations or cross-chapter
+    seams before interpreting. STEP 3: Calibrate contested terms via parallel antithetical contrast chains, spot
+    inverted opponent vocabulary, and resolve apparent cross-scriptural tensions by defining each text''s situational
+    scope rather than forcing an either/or.'
+  anti_pattern: Do not quote blanket promises or generic commands out of their enclosing brackets, individualize
+    corporate 2nd-person plural commands into subjective inner feelings, or ignore truncated liturgical endings.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK02 (Preface, Intro & Part I Ch.3-5, 7-9, 11)
+    detail: '2026-12-11 distilled from Part I Ch.3-5, 7-9, 11: bidirectional pincer scoping, omitted-referent polarity
+      reversal check, corporate-vs-individual 2pl scope audit, liturgical truncation restoration, antithetical axis
+      calibration, and situational scoping of apparent tensions.'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM22_chiasm_negative_mirror_and_macro_sandwich
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: macro_structure_and_negation_lens
+  when:
+    has_macro_structure_or_negation_signal: true
+  instruction: 'STEP 1: Inspect large-scale literary architecture before summarizing — paragraph-level chiasm (A-B-C-B''-A'',
+    where the central pivot C carries the theological hinge often omitted by liturgical excerpts), cross-chapter
+    A-B-A'' sandwich polarity (e.g., sanctuary commands / rebellion / sanctuary execution), or paired domain/filling
+    parallels and Creation microcosm echoes (seven divine speeches, Spirit, Sabbath, blessing). STEP 2: When a teaching
+    passage stacks consecutive negations (''not X, not Y...''), read them as a diagnostic negative mirror exposing
+    concrete audience flaws; when multiple lists appear in one chapter, locate the item fixed at first/last position
+    as the author''s rhetorical target. STEP 3: Treat lengthy ritual/construction repetition as intentional literary
+    weight rather than filler, interpret abstract laws alongside adjacent narratives in the same book, and note
+    deliberate interleaving of domestic, socio-economic, and cultic norms. Check also for ABAB alternating dual-plot
+    strands and inclusio (envelope framing across opening/closing verses). Check for narrative-frame contamination
+    (embedding a positive Spirit-prophecy episode inside a rebellion frame, Num 11) and dual-venue simultaneous
+    trial interleaving (courtyard denial alternating with inner-hall bold witness, John 18:15-27).'
+  anti_pattern: Do not skip repetitive ritual chapters as dry filler, drop the uncomfortable central hinge of a
+    chiastic psalm, or read a dense string of ethical negations as abstract definitions detached from audience vices.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK02 (Part I Ch.6, 10) + SRC-BK03 (Ch.3) + SRC-BK05 (Part I-II) + SRC-BK08 (Ch.3, Ch.6) + SRC-BK09
+      (Ch.9, 18)
+    detail: '2026-12-11 distilled from Ch.6, 10, 24, 33, 37, 44, 45: chiastic center-pivot focus, high-density negation
+      negative mirror, multi-list position invariance, cross-chapter A-B-A'' sandwich polarity, repetition-weight
+      literacy, and Creation microcosm echoes. v0.5.0 added ABAB alternation and inclusio envelope framing.'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM23_local_realia_ane_polemic_and_pattern_break
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: realia_ane_and_cycle_lens
+  when:
+    has_realia_polemic_or_cycle_signal: true
+  instruction: 'STEP 1: When a metaphor''s surface reading produces an internal logic contradiction (e.g., wishing
+    hearers were ''cold'' if cold meant spiritually dead), check attested local geography, water/trade realia (such
+    as Laodicea), or background philosophical dualism to recover the metaphor''s exact target. STEP 2: Compare divine
+    appearances against cross-book theophany baselines (wind/quake/fire) to spot deliberate polemical reversals
+    against ANE deities (e.g., Baal storm-imagery vs sheer silence), and trace Creation vs De-creation chaos motifs
+    (waters, darkness, sea-monster tannin) accurately. STEP 3: In cyclic books (e.g., Numbers wilderness rebellions,
+    Judges), map prior chapters'' repeated ''trigger -> response'' pattern first, then highlight where the current
+    passage breaks that cycle — exposing when characters mistake past empirical formulas for present obedience.
+    Check spatial/bodily anomalies that break naive literal readings (e.g., Ps 121:5 shade at the exposed ''right
+    hand'' of a shield-bearing warrior), ANE cultural valence of chaos motifs (sea/deep), Jewish temple-feast liturgical
+    backdrops framing Gospel signs (Passover manna/lamb, Tabernacles water/lamps in John 6-8), and polemical co-optation
+    of opponents'' buzzwords (''wisdom/knowledge/fullness'' in Col 2).'
+  anti_pattern: Do not force modern pop-psychology onto metaphors grounded in local geography/realia, turn a polemical
+    one-off theophany into a universal devotional technique, or miss a deliberate break in a book's narrative cycle.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK02 (Part III Ch.23, 30, 32, 34, 35 & Part IV Ch.46) + SRC-BK06 (L2, L4, L5, L7) + SRC-BK07 (L3,
+      L7, L10)
+    detail: '2026-12-11 distilled from Ch.23, 30, 32, 34, 35, 46: logic-contradiction trigger for local realia/geography
+      decoding, ANE theophany baseline & Baal polemic, Creation/De-creation chaos motifs, and book-cycle pattern-break
+      audit.'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM24_nt_ot_horizon_and_theological_term_calibration
+  category: craft_book_distilled
+  target_slot: theses
+  lens_input: theological_term_and_intertext_lens
+  when:
+    has_theological_term_or_ot_citation: true
+  instruction: 'STEP 1: For NT citations of the OT or OT narratives echoed later in the NT, establish the OT text''s
+    immediate historical timeline, syntax, and deliberate silences FIRST, then distinguish NT typological pattern-reapplication
+    from mechanical linear prediction — NEVER letting later commentary overwrite an OT narrative''s intentional
+    silence. STEP 2: For high-frequency theological terms (''eternal life'', ''last days'', ''make disciples'',
+    ''worship'', ''Sabbath''), prioritize the same author''s explicit self-definition verses over bare frequency;
+    differentiate qualitative/relational dimension vs duration, ongoing process vs single-point event, and nearby
+    time-deictics/synonym clusters while stripping modern church narrowing or cultural loanword drift. STEP 3: Trace
+    major covenant institutions back to their Creation/covenant prototype and juxtapose canonical ''prohibited''
+    vs ''permitted/obligated'' lists to distill the institution''s ordering ethic. Enforce the Anti-Shortcut OT
+    Referent Audit before jumping to NT typology (e.g., inventory every explicit ''servant = Israel'' identification
+    inside Isaiah 41-49 before tracing progression to ch. 53). In Hebrews, map both vertical (shadow vs heavenly
+    reality) and horizontal (old/repeated vs new/once-for-all) axes and spot chronological-gap proofs across OT
+    citations (e.g., David''s ''Today'' centuries after Joshua in Heb 4). Calibrate shared Greek terms by authorial
+    cultural frame (e.g., sophia as rhetoric in 1 Cor vs practical ethical skill in James).'
+  anti_pattern: Do not read NT fulfillment solely as mechanical crystal-ball prediction, overwrite OT narrative
+    silence with NT retrojection, compress ongoing discipleship into a single-point slogan, or narrow 'worship'
+    solely to singing.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK02 (Intro) + SRC-BK06 (L1, L3, L6, L8) + SRC-BK07 (L1, L3, L8, L9)
+    detail: '2026-12-11 distilled from Intro, Ch.21, 26, 34, 38, 39, 41, 44, 45: OT primary horizon vs NT pattern-reapplication,
+      theological term 3-axis calibration (self-definition priority, quality/time & process/event, deictic/synonym
+      differentiation), and Creation prototype + do/don''t institutional matrix.'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM25_meta_theology_guard_and_dual_track_agency
+  category: craft_book_distilled
+  target_slot: tensions
+  lens_input: anachronistic_doctrine_guard
+  when:
+    has_meta_theology_tension: true
+  instruction: 'STEP 1: Separate the passage''s native historical/pastoral problem domain from later systematic-theology
+    or modern apologetic controversies (e.g., inerrancy mechanics, creatio ex nihilo, philosophical ontology vs
+    ANE covenant exclusivity), recognizing that a true systematic doctrine is not necessarily what THIS single verse
+    is arguing. STEP 2: Track divine sovereign initiative and flawed human moral responsibility on TWO separate
+    tracks (God''s use of a flawed figure never endorses their covenant breach), and test interpretive claims against
+    book-wide narrative consistency and canonical counterexamples. STEP 3: Where scripture presents genuine tension
+    (divine sovereignty vs evil, divine foreknowledge vs relational responsiveness/repentance, monolatrous vs monotheistic
+    phrasing), refuse forced either/or smoothing and steelman all major classical and critical traditions symmetrically
+    in `tensions`. Apply the ''Single Parable != Exhaustive Systematic Theology'' anti-evasion rule: when a stark
+    parable ending tensions a reader''s doctrinal system (e.g., Matt 18:35), refuse to dismiss it as empty hyperbole,
+    relegate it to an obsolete dispensation, or pit Jesus against Paul; recognize that one parable isolates one
+    concrete relational nexus without claiming to map whole systematic theology.'
+  anti_pattern: Never project modern systematic-theology battles onto ancient texts as their native intent, sanitize
+    flawed biblical characters because God used them, or impose a single sectarian verdict (whether rigid harmonizing
+    or unilateral Open Theism/critical evolutionism) on genuine canonical tensions.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK02 (Preface, Intro) + SRC-BK11 (Ch.19) + SRC-BK12 (Ch.19)
+    detail: '2026-12-11 distilled from Ch.20, 25, 35, 36, 37, 40, 42, 43: native problem-domain vs later systematic
+      anachronism separation, dual-track agency & book-wide consistency check, and bipolar canonical tension preservation
+      (author''s unilateral Open Theism, anti-inerrancy, and Henotheism verdicts strictly excluded in favor of steelman
+      symmetry).'
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM26_oi_purity_and_three_tier_questioning
+  category: craft_book_distilled
+  target_slot: answers
+  lens_input: question_and_oi_purity_guard
+  when:
+    has_oi_purity_or_q_signal: true
+  instruction: 'STEP 1 (O/I Purity Firewall): Audit every bullet in `observations` with a strict single-passage
+    literal test — move any inferred motive, psychological guess, or cross-book theological conclusion out of `observations`
+    into `theses` or `tensions`. STEP 2 (Three-Tier Question Balance & Evidence Channels): Filter out anachronistic
+    pseudo-questions and balance `answers` across three tiers — Content (lexical/cultural definition), Cause (narrative/historical
+    reason), and Significance (why the author included this detail) — explicitly grounding each answer in near context
+    before far parallels. STEP 3 (Counterfactual & Controlled Substitution Probing): Run controlled synonym-substitution
+    tests and text-grounded counterfactual probes to surface why the author''s exact choice is irreplaceable, leaving
+    genuinely unanswered questions honestly open.'
+  anti_pattern: Do not smuggle inferred motives into `observations`, ask anachronistic questions outside the text's
+    horizon, or force certainty where the text stays silent.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK03 (Ch.4 & Deep-Dive 13) + SRC-BK04 (Method 4) + SRC-BK05 (Part II Ch.1-2)
+    detail: 2026-12-11 distilled from SRC-REF Handbook (O/I purity separation & Content/Cause/Significance question
+      taxonomy), SRC-REF (controlled substitution & counterfactual probing), and SRC-BK04 (honest unanswered-question
+      discipline).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM27_syntactic_skeleton_and_conditional_logic
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: discourse_syntax_and_conditional_lens
+  when:
+    has_discourse_syntax_or_conditional: true
+  instruction: 'STEP 1 (Discourse vs Narrative Split & Syntactic Skeleton): Never apply event-based 5W1H mechanically
+    to non-narrative discourse (where the speaker is narrator, not story character); instead strip subordinate clauses
+    and modifiers from complex sentences to expose the core Subject-Verb-Object skeleton and central Head Word before
+    writing `theses`. STEP 2 (Paragraph Structure & Progression Axis): Classify paragraph organization (deductive,
+    inductive, radiating, parallel, or total-part-total) and progression axis (general-to-particular vs particular-to-general,
+    pairing general principles with concrete examples without mis-splitting embedded digressions). STEP 3 (Conditional
+    Logic, Contrapositive Inversion & Imperative Nuance): Map explicit `if/unless -> then` logic, apply contrapositive
+    inversion to negative conditionals to uncover positive claims while checking condition sufficiency, and distinguish
+    imperative speech acts (request, command, counsel, warning, dissuasion) plus softening emotional appeals.'
+  anti_pattern: Do not confuse modifiers or illustrations with the main clause's Head Word, force narrative 5W1H
+    onto epistolary arguments, or flatten every imperative into harsh command.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK03 (Ch.2-3 & Deep-Dive 10-12) + SRC-BK04 (Method 10, 12 & App.F) + SRC-BK05 (Part I Ch.2 & Part
+      IV)
+    detail: 2026-12-11 distilled from SRC-REF (narrative/discourse split, mechanical layout, 5 topic-sentence patterns,
+      head-word distillation, 6 imperative nuances), SRC-BK04 (complex clause skeleton & general/particular axis),
+      and SRC-REF Handbook (conditional contrapositive inversion & softening appeal comparison).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM28_character_prominence_reputation_and_focalization
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: character_reputation_and_emotion_lens
+  when:
+    has_character_or_emotion_signal: true
+  instruction: 'STEP 1 (Disambiguation, Alias Unification & Protagonist Audit): Disambiguate shared biblical names
+    (e.g., Zechariah, Judas, Mary, James), unify aliases/renamings (Jacob/Israel, Simon/Peter), and audit the true
+    protagonist by verse coverage, active agency, and plot centrality rather than relying on traditional headings.
+    STEP 2 (Five-Lens Reputation & Explicit-Emotion Focalization): Separate character evaluations by source (narrator
+    verdict, divine speech, ally, enemy, family), track ONLY explicitly stated emotion words (never invent unstated
+    psychology), spot delayed-motive reveals (flashbacks) or agenda-shifting non-answers, and ask why the narrator
+    focalizes this specific reaction. STEP 3 (Pressure Crucibles & Trajectory): Examine how characters act under
+    failure, criticism, success, or authority conflict, tracing gradual drift or growth without smug moralizing.
+    Reject binary saint/villain hagiography by auditing heroes'' moral ambiguities across their full arc (e.g.,
+    David, Hezekiah, Jacob) and antagonists'' nuanced motives; watch for unnamed low-status figures catalyzing the
+    theological pivot while VIPs stall (e.g., captive girl and servants in 2 Kgs 5), and track inter-pericope alternating
+    faith/unbelief character foils (e.g., John 2-6).'
+  anti_pattern: Never conflate homonymous biblical figures, treat an enemy's or flawed friend's evaluation as narrator
+    truth, or fabricate unstated emotions absent from the text.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK03 (Ch.2 & App.2-3) + SRC-BK04 (Method 5 & App.B) + SRC-BK05 (Part I Ch.2, Part III & Part V)
+      + SRC-BK06 (L2, L4, L5, L9) + SRC-BK07 (L3)
+    detail: 2026-12-11 distilled from SRC-REF (3-factor protagonist prominence audit), SRC-BK04 (homonym/alias guard,
+      5-source reputation separation, pressure crucibles), and SRC-REF Handbook (explicit-emotion focalization,
+      delayed-motive flashback, non-answer agenda shifts, gradual drift tracking).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM29_concentric_xref_and_macro_proportion
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: concentric_xref_and_proportion_lens
+  when:
+    has_macro_proportion_or_xref_signal: true
+  instruction: 'STEP 1 (Concentric-Scope & Functional Cross-Reference Grading): Weigh cross-references strictly
+    from nearest to farthest (same book -> same author -> same testament -> cross-testament), classifying each parallel
+    as synonymous, historical illustration, or contrasting boundary, and checking its original context before citing.
+    STEP 2 (Calibrated Pace & Proportion Disparity): Compare story-time span against verse/word proportion to spot
+    dramatic slow-motion close-ups or compression, calibrating for genre density (discourse is denser than narrative)
+    and refusing to assume longer word count automatically equals higher theological rank. STEP 3 (Bookends Synthesis
+    & Intra-Book Scene Diff): Resolve ambiguous local scenes by consulting whole-book opening/closing frames (bookends)
+    and comparing intra-book repeated scenes for deliberately omitted rationale clauses. Pair chapter proportion
+    with two diagnostic ratios: elapsed chronological time vs text volume (''Sinai Test'': 1 year = 1/3 of Pentateuch)
+    and secular prominence vs verse count (''Omri Test'': 8 verses in 1 Kgs 16). Enforce Same-Book Vision Priority
+    before importing a famous metaphor from another author (e.g., anchor Rev 3:8 ''open door'' in Rev 1:18 & 3:7
+    before borrowing Pauline evangelism imagery). Apply the Shared-Stream Similarity-and-Absence Test before claiming
+    direct literary borrowing (check absent signature terms alongside shared phrases, e.g., Ezekiel vs Lev 26),
+    track deliberate intertextual inversions (Joel 3:10 inverting Isa 2:4) and divergent verdicts on identical proverbs
+    (Jer 31:29 vs Ezek 18:2), and check miracle-action compression vs framing expansion (e.g., 2 raising verses
+    inside 53-verse John 11).'
+  anti_pattern: Do not override near-context meaning with distant verbal-similarity cross-references, equate word
+    count blindly with theological rank, or miss intra-book repeated-scene omissions.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK03 (Ch.3) + SRC-BK04 (Method 9-11 & App.F) + SRC-BK05 (Part I Ch.2, Part II & Part V) + SRC-BK06
+      (L3, L4) + SRC-BK07 (L1, L4, L9, L10) + SRC-BK08 (Ch.3, Ch.4, Ch.5, Ch.6) + SRC-BK09 (Ch.11)
+    detail: 2026-12-11 distilled from SRC-BK04 (4-ring concentric cross-ref grading, 3 functional xref types, horizontal
+      bookends synthesis), SRC-REF (narrative pace/proportion disparity), and SRC-REF Handbook (genre-calibrated
+      proportion & intra-book repeated-scene omission diff).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM30_principle_ladder_antonym_spectrum_and_bias_guard
+  category: craft_book_distilled
+  target_slot: rationalization_in_text
+  lens_input: conditional_promise_and_bias_guard
+  when:
+    has_principle_or_promise_signal: true
+  instruction: 'STEP 1 (Principle Abstraction Ladder & Occam Calibration): Step cleanly from the culture-bound text
+    proposition -> strip ancient proper names and local customs into a present-tense mid-level transferable principle
+    (neither Pharisaic micro-rules nor vague platitudes, verified by Occam''s razor and whole-book consistency).
+    STEP 2 (Conditional Promise, Multi-Antonym & Power-Role Reversal): Audit whether promises carry explicit conditions;
+    map multi-antonym axes and spot virtues distorted by excess into vices; cover personal, communal, and public
+    spheres — applying power-position role reversal (mapping religious leaders onto one''s own authority roles rather
+    than judging outsiders). STEP 3 (Anti-Projection & Non-Divination Firewall): Guard against temperament cherry-picking,
+    divination/personal-grudge projection, and equating local church custom with biblical principle; frame unexperienced
+    suffering texts as empathetic solidarity. Guard against anachronistic modern agendas (forcing modern scientific,
+    political, or copyright assumptions onto ancient texts) and single-verse book slogans; cross-check intra-author
+    directives across letters (e.g., 1 Tim 2 alongside 1 Cor 11) to separate underlying relational posture from
+    a single cultural form.'
+  anti_pattern: Do not turn conditional promises into blanket guarantees, shrink corporate principles into first-person
+    singular 'I/me' slogans, treat scripture as private fortune-telling, or moralize against ancient villains from
+    a safe distance.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK03 (Ch.5-6 & Deep-Dive 14) + SRC-BK04 (Method 1, 3 & App.F) + SRC-BK05 (Part II-III) + SRC-BK06
+      (L2, L4, L5, L6, L9) + SRC-BK07 (L6, L7)
+    detail: 2026-12-11 distilled from SRC-REF (principle pyramid abstraction ladder & Occam's razor, excluding first-person
+      singular reduction), SRC-BK04 (conditional promise audit, multi-antonym & virtue-distortion spectrum), and
+      SRC-REF Handbook (anti-temperament-bias, anti-divination firewall, power-position role reversal, 3-tier personal/communal/public
+      scope).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM31_dual_canon_paratext_and_incipit
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: canon_paratext_and_pragmatic_signals
+  when:
+    has_dual_canon_or_paratext_signal: true
+  instruction: 'STEP 1: Separate four distinct textual strata before interpreting: (a) modern translator section
+    headings (editorial aids only, never scripture evidence), (b) ancient superscriptions/titles (note boundary
+    function while keeping restraint on ambiguous prepositions like le-dawid and untranslatable musical cues), (c)
+    macro book-closing doxologies (e.g., Ps 41:13, 72:18-20 closing Psalter books rather than a single psalm''s
+    internal argument), and (d) the passage body itself. STEP 2: Where Hebrew Tanakh (MT) and LXX/Christian canonical
+    placements diverge (e.g., Josh-2 Kgs as Former Prophets, Ruth/Lam/Dan/Ezra-Neh/Chronicles in Ketuvim, the Twelve
+    Minor Prophets as one scroll), compare how each canonical neighborhood frames the genre, restore split single
+    scrolls (Ezra-Nehemiah, 1-2 Sam/Kgs/Chr), and check Hebrew incipit titles (Bereshit, Shemot, Bamidbar; Torah
+    as instruction) against narrow translated topical titles. STEP 3: For NT epistles, remember canonical order
+    follows author and descending length rather than composition chronology — never deduce theological evolution
+    from canonical sequence alone. Audit date-formula political anchors (e.g., Ezekiel dating by exiled Jehoiachin
+    vs Haggai/Zechariah by Persian Darius), internal scroll-closure colophons (Jer 51:64), singular vs plural prophetic
+    title nouns (''vision'' vs ''words''), inter-canonical linking colophons (Hos 14:9 Wisdom; Mal 4:4 Torah), and
+    OT canon-ending contrast (2 Chr 36:23 place/land vs Mal 4:6 persons).'
+  anti_pattern: Never treat modern translator headings or Psalter book-end doxologies as part of a single pericope's
+    argument, dismiss Minor Prophets as minor in importance, or infer NT chronological development from canonical
+    book order.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK06 (L1, L2, L4, L5, L7, L9, L10) + SRC-BK07 (L1) + SRC-BK08 (Ch.1, Ch.2, Ch.3, Ch.4, Ch.5)
+    detail: 2026-12-11 distilled four-layer paratext separation, MT vs LXX dual-canon neighbor audit, unified-scroll
+      restoration, Hebrew incipit title check, and NT non-chronological epistle-ordering guard.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM32_internal_markers_pericope_and_seams
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: canon_paratext_and_pragmatic_signals
+  when:
+    has_internal_seam_or_pericope_signal: true
+  instruction: 'STEP 1: Suspend artificial post-biblical chapter and leather-scroll splits whenever text-internal
+    markers cross them (e.g., Gen 1:1-2:3; 2 Sam 24 into 1 Kgs 1-2; Luke 24 into Acts 1). Track native structural
+    formulas verbatim across the book without dropping occurrences to force a neat outline (all 11 Genesis toledot
+    headers, Matthew''s 5 discourse refrains, Acts'' 6 growth summaries, and epochal watershed speeches in Deut
+    28-30 -> Josh 23-24 -> 1 Sam 12 -> 1 Kgs 8 -> 2 Kgs 17). STEP 2: In prophetic books and sayings collections,
+    demarcate independent oral pericopes first via messenger formulas, addressee shifts, or fresh headings, and
+    distinguish chronological sequencing from thematic/symmetrical arrangement before assuming tight causal flow
+    between adjacent oracles. STEP 3: Audit direct-speech endings for seamless speaker-to-narrator editorial seams
+    (e.g., John 3:16ff), recognizing that ancient manuscripts lacked quotation marks.'
+  anti_pattern: Do not blindly obey medieval chapter breaks, force adjacent prophetic oracles into a continuous
+    chronological narrative without checking pericope seams, or drop native formulaic headers to fit an external
+    textbook outline.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK06 (L2, L4, L6) + SRC-BK07 (L2, L3, L4)
+    detail: 2026-12-11 distilled text-internal formulaic segmentation (toledot/refrains/watershed speeches), oral-pericope
+      boundary demarcation, thematic vs chronological arrangement check, and quote-to-editorial seam audit.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM33_word_order_suspense_mimetics_and_acrostic
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: canon_paratext_and_pragmatic_signals
+  when:
+    has_word_order_or_acrostic_signal: true
+  instruction: 'STEP 1: Compare original clause order against target-language reordering to catch ''suspense spoilers''
+    where a translation fronts a climactic prepositional phrase that the original withheld until the final punch
+    (e.g., Ps 23:5 ''you prepare a table before me ... in the presence of my enemies''), and note fronted adverbials
+    or emphatic independent pronouns. STEP 2: When the original text contains deliberate broken syntax, verbless
+    fragments, or aposiopesis (abruptly dropped object, e.g., Ps 137:5 ''let my right hand forget [ ]''), do NOT
+    blindly trust smooth translator completions; evaluate whether the grammatical fracture mimetically enacts grief,
+    shock, or choking emotion. STEP 3: In acrostic or line-count constrained poems (Ps 119, Lam 1-4 especially ch.
+    3''s tripled 3x22 climax, Prov 31:10-31), treat heightened formal density as structural emphasis, reject the
+    modern bias that strict form lacks sincerity, and check whether an abrupt lexical shift is driven by the required
+    next Hebrew letter rather than a logical leap.'
+  anti_pattern: Do not accept translator smoothing that erases deliberate aposiopesis or spoils end-weighted suspense,
+    and do not over-interpret an acrostic line jump as hidden logic without noting alphabetic formal constraints.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK06 (L7, L8, L9)
+    detail: 2026-12-11 distilled pragmatic word-order suspense-spoiler check, broken-syntax/aposiopesis emotional
+      mimetics audit, and Hebrew acrostic/line-count formal constraint rules.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM34_rare_lemma_hapax_and_speaking_names
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: canon_paratext_and_pragmatic_signals
+  when:
+    has_ultra_rare_or_speaking_name_signal: true
+  instruction: 'STEP 1: For key content lemmas occurring only 2-3 times across the entire Testament (flagged in
+    the rare-lemma lens), inspect EVERY canonical occurrence to test concrete referents and overturn inherited clichés
+    (e.g., tohu wabohu in Gen 1:2 vs Isa 34:11 & Jer 4:23; rahaph in Gen 1:2 vs Deut 32:11; noqed in Amos 1:1 vs
+    2 Kgs 3:4; ''good and evil'' in Gen 2:17 vs 2 Sam 14:17,20). For true hapax legomena (freq = 1), present both
+    traditional renderings and comparative cognate evidence with explicit epistemic humility. STEP 2: When a construct-idiom
+    superlative competes with a literal reading (e.g., ruach Elohim = ''mighty wind'' vs ''Spirit of God''), check
+    how the head noun functions across the immediate pericope for local stylistic consistency. STEP 3: Where transliterated
+    proper names or toponyms carry standard, high-confidence lexical meanings in narrative scenes (e.g., Elimelech
+    ''My God is King'' fleeing the land; Bethlehem ''House of Bread'' struck by famine; Naomi/Mara), audit name-vs-action
+    and place-vs-event irony without inventing speculative folk etymologies.'
+  anti_pattern: Never rely on a devotional cliché for a rare word when all 2-3 canonical occurrences can be verified
+    directly, never overclaim certainty on a true hapax legomenon, and never invent fanciful allegories for ordinary
+    proper names.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK06 (L2, L5, L9)
+    detail: 2026-12-11 distilled inverse-leitwort exhaustive concordance protocol for freq<=3/hapax lemmas, construct-idiom
+      local-consistency test, and standard-etymology speaking-name/toponym irony audit.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM35_entrapment_funnel_and_mediator_contraction
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: canon_paratext_and_pragmatic_signals
+  when:
+    has_entrapment_or_series_curve_signal: true
+  instruction: 'STEP 1: Compare chronological experience order against literary presentation order — when commissioning
+    visions or verdicts are deliberately delayed (e.g., Amos 7-9 placed late), diagnose what audience defensive
+    resistance the opening chapters must first disarm. Trace concentric ''out-group -> rival -> primary audience''
+    entrapment funnels (e.g., Amos 1-2, 2 Sam 12, Rom 1-2) that secure moral agreement on outsiders before turning
+    the verdict inward, and reconstruct unspoken audience pushback directly from abrupt clusters of rhetorical counter-questions
+    (e.g., Amos 3:1-8). STEP 2: Across structured multi-unit series (vision cycles, plagues, Judges cycles, Revelation
+    septets), track TWO simultaneous curves: (a) escalating severity/scope of judgment, and (b) progressive contraction
+    of human mediator dialogue/intercession (e.g., Amos 7-9 shrinking from successful intercession [x2] -> terse
+    non-intercessory Q&A [x2] -> silent spectator with zero dialogue [x1]).'
+  anti_pattern: Do not treat multi-nation indictment lists or multi-vision series as flat repetitive catalogs, missing
+    either the inward-snapping rhetorical trap or the shrinking space for human intercession.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK06 (L5)
+    detail: 2026-12-11 distilled presentation-vs-chronology reversal, out-group-to-self audience entrapment funnel,
+      unspoken-pushback reconstruction, and dual-curve series escalation vs mediator-agency contraction.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM36_action_discourse_pairing_and_two_horizons
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: canon_paratext_and_pragmatic_signals
+  when:
+    has_action_discourse_or_two_horizon_signal: true
+  instruction: 'STEP 1: Read miracles, signs, and symbolic acts together with their immediately flanking dialogues
+    or discourses as a single bidirectional interpretive unit (action clarifies word; word decodes action — e.g.,
+    feeding/Bread of Life in John 6, blind healing/Light in John 8-9). Audit whether the speaker supplies MULTIPLE
+    distinct interpretive layers to one act (e.g., John 13 footwashing carrying both symbolic cleansing in vv.8-10
+    and humble-service paradigm in vv.12-17) so you never collapse a multi-layered sign into one flat moral. STEP
+    2: Separate two temporal horizons inside Gospel/narrative texts: (a) Event-time epistemic ceiling (characters
+    before the resurrection operate with real-time incomprehension; do not judge them with post-event hindsight),
+    and (b) Composition-time retrospection (narrator asides like ''afterward they remembered'' and contemporary
+    institutional terms like ''put out of the synagogue'' translate earlier events for the narrator''s own readership
+    without implying fabrication).'
+  anti_pattern: Never detach a Gospel sign from its flanking verbal exposition, flatten a multi-layered symbolic
+    act into a single moral tip, or conflate characters' real-time pre-resurrection limits with the narrator's post-resurrection
+    retrospective commentary.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK07 (L1, L2, L3)
+    detail: 2026-12-11 distilled bidirectional sign-and-discourse pairing, multi-layer symbolic-act check, and event-time
+      vs composition-time two-horizon temporal focalization.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM37_epistolary_paratext_hymn_and_prosopography
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: canon_paratext_and_pragmatic_signals
+  when:
+    has_epistolary_paratext_or_hymn_signal: true
+  instruction: 'STEP 1: Audit an epistle''s paratextual frame for meaningful deviations: omitted/abrupt thanksgiving
+    signaling acute crisis (Gal 1:6), expanded faith-love-hope praise (1 Thess 1:2-3), absent personal greetings
+    signaling circular encyclical scope (Ephesians), omitted letter-opening + oral cues + letter postscript signaling
+    a written homily (Hebrews), opening-to-doxology inclusios (Rom 1:5 <-> 16:26), and dictation-to-autograph switches
+    marking the author''s bottom line (Gal 6:11). STEP 2: Reverse-engineer the implied audience from text-internal
+    markers: translated Hebrew/Aramaic glosses or explained Jewish customs (outsider/Gentile readers) vs unexplained
+    rites/taxes (insider Jewish readers), civic loanwords, and mid-discourse addressee shifts (Rom 7:1). STEP 3:
+    Where prose shifts into compact, rhythmic, formula-introduced creeds/hymns (''the saying is trustworthy'', 1
+    Tim 3:16; Col 1:15-20; Phil 2:6-11), map stanza-to-stanza symmetry (e.g., Creation <-> New Creation) AND read
+    the immediately flanking prose to see what pastoral/polemical problem the hymn anchors. Cross-check shared greeting
+    rosters, couriers, and co-worker arcs across letters and Acts (e.g., Col 4 <-> Philemon; Demas''s trajectory).'
+  anti_pattern: Do not skip epistolary openings, closings, or greeting lists as boilerplate, treat embedded Christological
+    hymns as decorative interludes detached from surrounding polemics, or import textbook audience claims without
+    checking text-internal glosses.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK07 (L2, L3, L5, L6, L7, L8, L9)
+    detail: 2026-12-11 distilled epistolary paratext deviation audit, internal implied-audience diagnostics, embedded
+      creed/hymn stanza-symmetry & polemical-framing audit, and cross-letter prosopography.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM38_indicative_imperative_mirror_and_root_axis
+  category: craft_book_distilled
+  target_slot: theses
+  lens_input: canon_paratext_and_pragmatic_signals
+  when:
+    has_indicative_mirror_or_root_axis_signal: true
+  instruction: 'STEP 1: Locate the epistle''s macro Indicative -> Imperative hinge (e.g., Rom 12:1, Eph 4:1, Col
+    3:1) and scan for salvation-history epochal markers (''but now'' / nyni de, ''formerly ... now'') plus competing
+    corporate realms (''in Adam/sin'' vs ''in Christ/Spirit''), resolving apparent logical paradoxes (e.g., Rom
+    6:2) by distinguishing positional status from daily conduct. STEP 2: Practice disciplined mirror-reading from
+    emphatic denials (''not from men''), repeated antagonist epithets, and corrective imperatives; decode visible
+    social withdrawal as implicit theology (e.g., Gal 2:11-14 table withdrawal) and trace how the author widens
+    a concrete ritual dispute into a root theological posture — while strictly guarding against caricaturing the
+    opponents'' entire parent tradition (e.g., OT Judaism). STEP 3: Perform Dual-Axis Surface-vs-Root Extraction
+    in problem-solving letters: separate (a) surface disputes vs shared root diagnosis (e.g., pride/immaturity in
+    1 Cor 3, 8:1) and (b) tactical interim fixes vs foundational theological principles — testing apparent ''digressions''
+    sandwiched between practical chapters (e.g., 1 Cor 13 between chs. 12 and 14) as the author''s deep root answer.'
+  anti_pattern: Never detach ethical imperatives from their preceding indicative foundation, stereotype an entire
+    historical parent tradition from anti-agitator polemics, or treat a central theological chapter like 1 Cor 13
+    as a lyrical digression.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK07 (L5, L6, L7)
+    detail: 2026-12-11 distilled indicative-to-imperative & epochal temporal-hinge scan, disciplined mirror-reading
+      with anti-caricature guard, action-as-theology & issue-escalation ladder, and dual-axis surface-vs-root extraction.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM39_spiral_overture_hookword_and_alternation
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: canon_paratext_and_pragmatic_signals
+  when:
+    has_spiral_or_hookword_signal: true
+  instruction: 'STEP 1: Before forcing a linear Pauline syllogism onto General Epistles or apocalyptic books (e.g.,
+    James, 1 John, Revelation), test whether Chapter 1 / the Prologue functions as a programmatic overture/index
+    whose seeded motifs recur and expand spirally across later chapters (e.g., James 1 seeds unpacked in chs. 2-5;
+    Rev 1 Son of Man attributes deployed across chs. 2-3). STEP 2: Inspect the final 1-2 verses of every discourse
+    unit for ''hook-words'' (mot-crochet / foreshadowing catchwords) planted unelaborated at a boundary to launch
+    the next or a later section (e.g., Heb 1:4 angels, 2:17 merciful/faithful high priest, 5:6 Melchizedek, 10:39
+    faith). STEP 3: Where a book alternates third-person OT exposition blocks with urgent 1st/2nd-person exhortation/warning
+    blocks (e.g., Hebrews'' interleaved rhythm), tag each unit''s register and keep warnings anchored to the exact
+    exposition that warrants them.'
+  anti_pattern: Do not dismiss spiral/bead-chain epistles like James or 1 John as disorganized because they lack
+    Pauline linear connectors, and do not rip warning paragraphs in Hebrews loose from their interleaved exposition
+    anchors.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK07 (L8, L9, L10)
+    detail: 2026-12-11 distilled programmatic Ch.1 overture & non-linear spiral matrix, boundary hook-word (mot-crochet)
+      chaining, and exposition-vs-exhortation register alternation.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM40_pragmatic_mode_and_cross_genre_calibration
+  category: craft_book_distilled
+  target_slot: tensions
+  lens_input: canon_paratext_and_pragmatic_signals
+  when:
+    has_pragmatic_tension_or_cross_genre_signal: true
+  instruction: 'STEP 1: Whenever a passage appears to collide doctrinally with another canonical text (e.g., Heb
+    6:4-6 vs Rom 8; Jas 2:14-26 vs Rom 3-4), classify each passage''s primary illocutionary/pragmatic mode before
+    harmonizing: Mode A (Systematic/Theology-Primary exposition) vs Mode B (Urgent Pastoral Warning / Anti-Hypocrisy
+    Mobilization where doctrinal statements serve as deterrent warrant). State explicitly what question the passage
+    IS answering and what question it is NOT addressing, preserving multi-tradition steelman symmetry. STEP 2: When
+    the same biblical figure or author looks markedly different across two books (e.g., cooperative law-observant
+    Paul in Acts vs combative Paul in Galatians; humble self-deprecation in 1 Cor 15:9 vs firm authority defense
+    in Gal 1:1; gentle 1 Thess vs stern 2 Thess), test two objective variables before alleging contradiction or
+    inventing psychology: (a) macro genre/purpose shift, and (b) rhetorical occasion and sequential disciplinary
+    escalation.'
+  anti_pattern: Never manufacture false zero-sum doctrinal clashes by reading urgent pastoral warnings as abstract
+    systematic blueprints, and never psychologize tone shifts across books without checking genre purpose and sequential
+    occasion.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK07 (L4, L5, L6, L8, L9)
+    detail: 2026-12-11 distilled illocutionary/pragmatic mode calibration (systematic exposition vs pastoral warning)
+      and cross-genre/cross-letter portrait & tone calibration.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM41_prophetic_prose_report_and_sign_act_rhetoric
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: prophetic_and_narrative_craft_signals
+  when:
+    has_prophetic_report_or_sign_act_signal: true
+  instruction: 'STEP 1: Apply Non-Narrative Restraint before reading prophetic prose as a character story — test
+    whether the unit is a factual report (commission, sign-act, vision, oracular inquiry) rather than a plot-driven
+    drama, and refuse to invent unstated psychological tension (e.g., Isa 20 omits Isaiah''s feelings; bare Elisha
+    legends showcase sacred potency rather than moral sermons). STEP 2: Classify the exact prophetic prose subgenre:
+    (a) Commissioning/Call Report (read as a book-motif charter, noting omissions/inversions of confrontation-commission-objection-reassurance-sign),
+    (b) Sign-Act Report, (c) Crisis Narrative where what happens to the prophet eclipses quoted speech (Jer 26 vs
+    Bare Report Jer 7), (d) Thematic Biography arguing an upfront thesis (Jer 37-44), (e) Oracular Inquiry Chronicle
+    where the divine reply reframes the delegation''s question (Zech 7-8), or (f) Extended Prose Exposition using
+    human/historical metaphors (Ezek 16, 18, 20, 23 — guard corporate metaphor boundaries) vs Condensed Metaphoric
+    Poetry using flora/fauna (Ezek 15, 17, 19). STEP 3: For Sign-Act Reports (mofet), contrast their rhetorical
+    asymmetry against Judgment Oracles: sign-acts often enact impending doom WITHOUT indictment, provoke an audience
+    puzzlement prompt (''What are you doing?'', Ezek 12:9, 24:19), and may exhibit indirect addressee mismatch (enacting
+    Entity A''s fate to warn Audience B, Isa 20:1-6).'
+  anti_pattern: Never force modern novelistic psychology onto bare prophetic reports or miracle legends, ignore
+    the rhetorical contrast between an unexplained sign-act and a reasoned judgment oracle, or miss indirect addressee
+    mismatch in embodied drama.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK08 (Ch.1, Ch.2, Ch.3, Ch.4, Ch.5, Ch.6)
+    detail: 2026-12-11 distilled non-narrative report restraint, 7-type prophetic prose taxonomy (sign-act, call
+      charter, vision, simple/elaborated legend, crisis narrative, thematic biography, oracular inquiry, extended
+      exposition), and sign-act rhetorical asymmetry.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM42_prophetic_speech_subgenres_and_divided_audience
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: prophetic_and_narrative_craft_signals
+  when:
+    has_prophetic_speech_or_lament_arc_signal: true
+  instruction: 'STEP 1: Discriminate six argumentative prophetic speech forms rather than flattening all into generic
+    judgment: (a) Lawsuit (rib: pre-judgment prosecution often stopping before a verdict), (b) Retrospective Trial
+    Speech (post-judgment courtroom against idols/nations functioning as overheard reassurance to Israel, Isa 41-44),
+    (c) Final Judgment Oracle (indictment + laken sentence), (d) Funerary Woe (hoy pronouncing the living as already
+    dead), (e) Wisdom Disputation (opponent quote/proverb + rhetorical questions aiming at cognitive shift, Isa
+    40, Ezek 18, Mal 1-4), and (f) Exhortation (imperatives aiming at behavioral change). STEP 2: Separate Individual-Style
+    Oracle of Salvation (2nd-sg ''do not fear'' al-tira + naming, Isa 41-44) from Communal Promise of Salvation
+    (plural ''them'' / what YHWH will do), and detect Hybrid Salvation-Judgment Oracles alternating blessing and
+    curse couplets (''my servants ... but you'', Isa 65:13-15) that signal an internally fractured community. STEP
+    3: In Prophetic Laments and Confessions, compare against the cultic psalm baseline: track withheld salvation
+    oracles (Jer 14), multi-voice weeping (including YHWH weeping over judgment, Jer 9/12/14), the dialogue-to-silence
+    gradient across Jeremiah''s 8 Confessions (dialogues in chs. 11-15 -> unanswered monologues in chs. 17-20),
+    and distinguish lament appeals from retrospective qinah funeral dirges sung over living powers (Ezek 19/27/32).'
+  anti_pattern: Do not flatten trial speeches, disputations, and funerary woes into one generic rebuke, overlook
+    divided-audience salvation-judgment splits, or miss divine silence overtaking dialogue across Jeremiah's confessions.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK08 (Ch.1, Ch.2, Ch.3, Ch.4, Ch.5)
+    detail: 2026-12-11 distilled 6-way prophetic argumentative discriminator, Oracle vs Promise of Salvation split,
+      Hybrid Salvation-Judgment divided-audience oracle, and prophetic lament subversion & dialogue-to-silence gradient.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM43_prophetic_poetics_specificity_and_persona_arc
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: prophetic_and_narrative_craft_signals
+  when:
+    has_prophetic_poetics_or_persona_signal: true
+  instruction: 'STEP 1: Enforce the Poetic Non-Literalism / Anti-Reportage Guard — prophetic metaphors aim at rhetorical
+    impact, so refuse to pin open-ended images onto a single literal event without textual warrant. Inspect cosmic-escalation
+    tactics (anchored direct accusation, mythic/celestial satire like Isa 14, parallelism-driven cosmic collapse),
+    split extended indictments into a Verb-Column (perpetrator actions) vs Object-Noun-Column (victims), and track
+    Same-Image Polarity Reversals within one book (e.g., Hos 6:4 vs 13:3 morning dew; Hos 5:14 vs 11:10 lion). STEP
+    2: Measure Indictment-vs-Judgment Specificity Asymmetry and Strategic Referent Anonymity: note whether concrete
+    socioeconomic charges pair with vague cosmic doom (Amos) or generalized charges pair with a deliberately unnamed
+    foe (''Foe from the North'' in Jer 1-19 later recycled against Babylon in 50:3,41; delayed Nineveh reveal in
+    Nah 1->2) that turns local crisis into a trans-historical archetype. STEP 3: Track Place-to-Person Metamorphosis
+    and City-Renaming Arcs (Zion shifting from physical real estate in Isa 1-32 to an embodied speaking female persona
+    in Isa 49/54 so covenant tradition survives physical ruin, culminating in destiny renaming like Isa 62:4 / Ezek
+    48:35), and honor prophet-God bidirectional tension without smoothing it away.'
+  anti_pattern: Never force premature historical identities onto strategically anonymous prophetic foes, ignore
+    book-internal polarity reversals of the same metaphor, or miss how city-to-person metamorphosis preserves theology
+    after physical destruction.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK08 (Ch.1, Ch.2, Ch.3, Ch.4, Ch.5)
+    detail: 2026-12-11 distilled poetic anti-reportage guard, cosmic-escalation strategies, verb/noun column extraction,
+      same-image polarity reversal, indictment/judgment specificity asymmetry & strategic anonymity, and city-to-person/renaming
+      arcs.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM44_prophetic_macro_juxtaposition_scroll_seams_and_editions
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: prophetic_and_narrative_craft_signals
+  when:
+    has_prophetic_macro_seam_or_edition_signal: true
+  instruction: 'STEP 1: Apply the Non-Unitary Chapter Guard in prophetic poetry (decompose across discrete unit
+    -> intermediate collection -> whole book). Diagnose Contrastive Juxtaposition where a hope/repentance call immediately
+    follows irreversible judgment (e.g., Hos 13:14-16 -> 14:1-3), audit Liturgical Hinges (hymns/doxologies like
+    Isa 12 or Amos doxologies looking back and bridging forward), and test Diptych panels and Whole-Book Envelopes
+    (Isa 1 // Isa 65-66) instead of forcing linear plot. STEP 2: Inside the Book of the Twelve, read both individual
+    books and anthology-level seams: check adjacent-book catchword seams (Joel 3:16 <-> Amos 1:2; Hab 2:20 <-> Zeph
+    1:7; Zech 9/12 <-> Mal 1 massa), paired-book dialogical counterpoint (Jonah mercy vs Nahum doom on Nineveh),
+    and anthology-wide evolution of ''Day of the LORD'' (yom YHWH). STEP 3: Where extant ancient witnesses preserve
+    two macro-editions of the same book (e.g., Jeremiah MT vs LXX/Qumran OAN placement, Jer 10:1-11 MT doxology/Aramaic
+    plus, Jer 12:1 forensic vs liturgical tone), compare macro-order, plus/minus rhetorical function, and speaker
+    tone neutrally without dismissing either textual witness.'
+  anti_pattern: Do not force linear plot onto diptych prophetic books, miss adjacent-book catchword seams or Jonah/Nahum
+    counterpoint in the Twelve, or suppress documented MT-vs-LXX macro-edition structural differences.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK08 (Ch.1, Ch.2, Ch.3, Ch.4, Ch.5)
+    detail: 2026-12-11 distilled 3-tier non-unitary prophetic chapter analysis, contrastive juxtaposition, liturgical
+      hinges, diptych/envelope framing, Book of the Twelve scroll seams & counterpoint, and neutral MT-vs-LXX macro-edition
+      comparison.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM45_oan_empire_overreach_and_prophetic_role_conflict
+  category: craft_book_distilled
+  target_slot: theses
+  lens_input: prophetic_and_narrative_craft_signals
+  when:
+    has_oan_or_prophetic_role_signal: true
+  instruction: 'STEP 1: In Oracles Concerning the Nations (OAN), separate Sinai Covenant norms (Israel-specific
+    exclusive worship and internal justice) from Cosmic-Imperial ethical norms (universal human decency, war atrocities,
+    hubris). Track the ''Excessive Instrument'' Overreach Paradox where YHWH uses a foreign empire as a disciplinary
+    rod yet subsequently judges that empire for hubristic cruelty exceeding its mandate (Isa 10:5-15, 47:6; Jer
+    50-51). STEP 2: Enforce an Anti-Jingoism OAN Audit: translate massa neutrally as ''concerning'', watch for sympathy/refuge/inclusion
+    toward foreigners (Isa 16, 19:24-25, 56), spot Judah/Jerusalem embedded inside foreign-nation cycles (Isa 22),
+    and note contemptuous non-naming (''son of Remaliah'', Isa 7:4-6) or kinship-intensified invective (Edom/Esau
+    in Obadiah). STEP 3: Distinguish the 4 Hebrew prophetic role labels (hozeh seer, ro''eh local guide, ish ha''elohim
+    holy power-bearer, nabi divine envoy) and check prophet-priest or watchman (Ezek 3/33 fate-decoupling) roles.
+    In inter-prophetic conflicts where both sides invoke authentic formulas (1 Kgs 22, Jer 28), note the operational
+    limit of Deut 18''s delayed fulfillment test and track response asymmetry.'
+  anti_pattern: Never assume all foreign-nation oracles are uniformly hostile jingoism, ignore the empire-as-excessive-instrument
+    paradox, or flatten all Hebrew prophetic role titles into 'future predictor'.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK08 (Ch.1, Ch.2, Ch.3, Ch.5, Ch.6)
+    detail: 2026-12-11 distilled Sinai-vs-Imperial dual ethical standard, Excessive-Instrument overreach paradox,
+      OAN anti-jingoism & embedded self-indictment audit, 4-term Hebrew prophetic role discriminator, and inter-prophetic
+      conflict diagnostic.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM46_misunderstanding_escalation_and_dramatic_irony
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: prophetic_and_narrative_craft_signals
+  when:
+    has_misunderstanding_or_dramatic_irony_signal: true
+  instruction: 'STEP 1: Map the 4-Step Misunderstanding-Driven Dialogue Engine whenever an interlocutor reads a
+    polyvalent statement strictly on the concrete earthly plane: (a) polyvalent/symbolic prompt -> (b) literalist
+    misreading exposing an ''above vs below'' worldview gap -> (c) escalated clarification (often parallel-amplified
+    restatement or extended discourse, e.g., John 3:3->5, 4:10-15, 6:32-52) -> (d) character outcome bifurcation
+    (breakthrough vs bewildered/hostile exit). Note also audience-polarity shift: identical misunderstanding triggers
+    rupture with hostile outsiders vs patient reassurance with insiders (John 13-16). STEP 2: Audit Narrative Dramatic
+    Irony via the dual-plane reader superiority gap: (a) Interrogative Self-Irony Rule — negative-expectation mocking
+    questions (me / ''surely you are not...?'') recoil onto the speaker''s own ignorance; (b) Unwitting Truth-Speaking
+    & Epistemic-Closeness Paradox — hostile or familiar insiders unwittingly articulate the plot''s higher truth
+    (Caiaphas 11:49-52; Pharisees 12:19->20; 7:52 factual self-refutation); (c) Mockery-as-Confession Mirror — match
+    antagonists'' taunts/coronation/burial against earlier genuine confessions in the same book.'
+  anti_pattern: Do not treat characters' literalist misunderstandings as accidental comic relief rather than discourse
+    catalysts, or miss how antagonists' mocking titles and rhetorical questions unwittingly confirm the narrative's
+    highest claims.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK09 (Intro & Ch.1-19)
+    detail: 2026-12-11 distilled 4-step misunderstanding-escalation dialogue engine, insider/outsider polarity shift,
+      interrogative self-irony rule, unwitting truth-speaking, epistemic-closeness paradox, and mockery-as-confession
+      mirror.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM47_narrator_epistemic_privileging_and_intratextual_gap
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: prophetic_and_narrative_craft_signals
+  when:
+    has_narrator_aside_or_intratextual_gap_signal: true
+  instruction: 'STEP 1: Separate the narrator-to-reader channel from the character-to-character channel. Inventory
+    every privilege front-loaded in the prologue or injected mid-scene, and classify 3rd-person Narrator Intrusions
+    into four functions: (a) symbolic/event decoder (e.g., ''he spoke of the temple of his body''), (b) post-event
+    retrospective marker (''afterward they remembered''), (c) hidden-motive/reliability exposer (''for he knew what
+    was in man / who would betray him''), and (d) pre-scene framing bridge conditioning how readers evaluate the
+    next character''s opening line (e.g., John 2:23-25 -> 3:1-2). STEP 2: Apply Intratextual Explanatory-Gap Resolution:
+    whenever a decisive recognition, restoration, or narrative turn appears under-motivated locally (e.g., Mary
+    recognizing Jesus solely on hearing her name in John 20:16), locate its causal key inside an earlier programmatic
+    metaphor or speech WITHIN THE SAME BOOK (John 10:3,27 ''calls his own sheep by name''). STEP 3: Track Deferred-Comprehension
+    Retrospection Arcs pairing story-time opacity (''now you do not know'') with post-climax remembrance (''afterward
+    you will understand / remember'').'
+  anti_pattern: Never blend narrator parentheticals into character dialogue, overlook how a preceding narrator summary
+    pre-judges the next scene's opening, or invent psychological speculation when a same-book intratextual callback
+    supplies the causal key.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK09 (Intro & Ch.2, 5-7, 12-16, 19-21)
+    detail: 2026-12-11 distilled narrator epistemic privileging, 4-type intrusive aside audit, same-book intratextual
+      causal-gap resolution, and deferred-comprehension retrospection arcs.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM48_divergent_epistemic_arcs_and_foil_matrix
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: prophetic_and_narrative_craft_signals
+  when:
+    has_divergent_arc_or_foil_matrix_signal: true
+  instruction: 'STEP 1: Classify narrative figures into (a) Static/Representative Types standing for a posture/group,
+    (b) Developing Characters transformed through encounter, or (c) Recurring Liminal Characters tracked across
+    scattered scenes. STEP 2: Map Divergent Epistemic Trajectories across linked scenes: extract the ordered Vocative
+    / Title-Escalation Ladder applied by Speaker A to the protagonist (e.g., Jew -> Sir -> Prophet -> Christ in
+    John 4; man -> prophet -> from God -> Lord+worship in John 9) alongside opposing characters descending an inverse
+    hardening slope, watching for mid-scene power/interrogation role reversals (petitioner becomes giver; defendant
+    cross-examines judges). STEP 3: Pair adjacent episodes into a 4-Column Foil Matrix (Social/Religious Status
+    x Symbolic Time/Setting x Response Arc x Basis of Faith — e.g., Nicodemus vs Samaritan Woman), and apply the
+    Zero-Error Outlier Rule: when a recurring narrative flaw (misunderstanding/irony) hits N-1 characters across
+    a book, the lone exempt figure signals the narrator''s ideal paradigm.'
+  anti_pattern: Do not read adjacent character encounters in isolation without running the 4-column foil matrix,
+    miss sequential vocative escalation as an objective arc thermometer, or overlook inverse epistemic slopes between
+    rising and hardening parties.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK09 (Intro & Ch.1, 3-7, 9, 12, 19-21)
+    detail: 2026-12-11 distilled character typology, divergent inverse epistemic-trajectory mapping, vocative/title
+      escalation ladder, mid-scene role reversal, 4-column adjacent-scene foil matrix, and zero-error ideal-character
+      rule.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM49_threshold_staging_symbolic_time_and_liturgical_matrix
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: prophetic_and_narrative_craft_signals
+  when:
+    has_threshold_staging_or_symbolic_time_signal: true
+  instruction: 'STEP 1: Audit Boundary-Threshold Spatial Staging whenever a scene splits two polarized arenas (''outside''
+    vs ''inside''): track a liminal figure shuttling across the threshold (e.g., Pilate alternating between accusers
+    outside and Jesus inside in John 18:28-19:16), check for Judicial Role-Reversal (defendant putting formal judge
+    on trial), and note In-Group Space-Purification Exits (removal of a traitor ''into the night'' before intimate
+    discourse can begin, John 13:30). STEP 2: Extract the narrative''s Sensory-Polarity Grid (above/below, light/dark,
+    flesh/spirit, sight/blindness) and test temporal markers (''night'', ''sixth hour/noon'', ''the hour'') and
+    necessity verbs (dei ''must'') for cross-book symbolic valence beyond bare chronology. STEP 3: Treat sacred-calendar
+    timestamps (Sabbath, Passover, Tabernacles water/lamp rites, Hanukkah reconsecration) as active semantic lexicon
+    triggers correlating contemporary ritual practice with the scene''s core objects and ''Replacement & Abundance''
+    patterns.'
+  anti_pattern: Never treat repeated inside/outside stage directions or time-of-day/festival timestamps as meaningless
+    background color when they encode moral liminality, courtroom reversal, or liturgical symbol networks.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK09 (Intro & Ch.2-10, 13, 18-19)
+    detail: 2026-12-11 distilled inside/outside threshold shuttle staging, judicial role-reversal, space-purification
+      exit, sensory-polarity & symbolic time-space grid, and liturgical-festival lexicon activation.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM50_farewell_testament_dual_closure_and_fourth_wall
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: prophetic_and_narrative_craft_signals
+  when:
+    has_farewell_or_dual_closure_signal: true
+  instruction: 'STEP 1: Recognize the 4-Stage Farewell Discourse / Pre-Departure Testament architecture across both
+    Testaments (Gen 49, Deut 31-33, Josh 23-24, John 13-17, Acts 20): (a) pre-departure intimate setting + symbolic
+    act + outsider exit, (b) consolation + continuing-presence/succession promise + defining community ethic, (c)
+    forewarning of post-departure hostility + perseverance assurance, and (d) concluding intercessory prayer/blessing
+    summarizing book themes and folding in future generations. STEP 2: Apply Dual-Stage Narrative Closure analysis
+    to books with layered endings (Judg 17-21, 2 Sam 21-24, Eccl 12, John 20-21): distinguish the primary plot/purpose
+    ending (e.g., John 20:30-31) from a functional epilogue (ch. 21) that resolves dangling character arcs, corrects
+    post-story community rumors, and authenticates eyewitness transmission. STEP 3: Flag Fourth-Wall Reader-Inclusion
+    inside story speech (e.g., John 17:20 ''those who will believe through their word''; 20:29 ''blessed are those
+    who have not seen and yet believed''), explaining how the text pulls subsequent non-eyewitness readers directly
+    into the story''s addressee circle.'
+  anti_pattern: Do not dismiss a book's epilogue as an accidental tack-on without analyzing its distinct closure
+    functions, and do not miss farewell-testament conventions or fourth-wall direct reader inclusion.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK09 (Ch.13-17, 20-21)
+    detail: 2026-12-11 distilled 4-stage farewell-discourse/testament convention, dual-stage narrative closure /
+      epilogue analysis, and fourth-wall non-eyewitness reader-inclusion mechanics.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM51_contrast_parable_a_fortiori_and_antihero_isolation
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: parable_and_first_century_realia_signals
+  when:
+    has_contrast_parable_or_antihero_signal: true
+  instruction: 'STEP 1: Run the Analogy vs Contrast (A Fortiori / Qal wa-Homer) Polarity Gate before mapping a parable''s
+    authority figure onto God — in contrast parables (Friend at Midnight Luke 11:5-13, Unjust Judge Luke 18:1-8,
+    Evil Fathers Matt 7:11), build an explicit Dissimilarity Ledger (e.g., reluctant neighbor vs faithful Father;
+    midnight inconvenience vs constant access; callous judge vs righteous God): the wider the human-divine gap,
+    the stronger the ''how much more'' (poso mallon) inference. STEP 2: For morally compromised antiheroes (e.g.,
+    Unjust Steward Luke 16:1-9), (a) verify exact speaker attribution for praise (the story''s master ho kyrios
+    in v.8, NOT Jesus endorsing fraud), and (b) quarantine the single isolated operational trait (phronimos shrewd
+    foresight/urgency) without extending moral approval to dishonesty. STEP 3: Enforce Periphrasis Role Separation
+    even in positive parables when text-internal cues distinguish story figures from God (e.g., Luke 15:18 ''sinned
+    against heaven and before you'').'
+  anti_pattern: Never map a reluctant neighbor or unjust judge directly onto God by analogy, never assume a parable
+    endorses an antihero's dishonesty when praising one isolated trait, and never collapse story characters into
+    allegorical equations.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK10 (Ch.1, Ch.8) + SRC-BK11 (Ch.12, Ch.17) + SRC-BK12 (Ch.12, Ch.17)
+    detail: 2026-12-11 distilled Analogy-vs-Contrast (a fortiori) polarity gate, explicit Dissimilarity Ledger,
+      antihero speaker-attribution & single-trait quarantine, and periphrasis role separation.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM52_two_line_folklore_cluster_differential_and_redeployment
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: parable_and_first_century_realia_signals
+  when:
+    has_parable_cluster_or_two_line_signal: true
+  instruction: 'STEP 1: Detect Two-Line Folklore Subversion & Comparative Cultural Baselines — when a parable opens
+    with a brisk, familiar cultural/folk motif (Line 1, e.g., Rich Man & Lazarus afterlife reversal in Luke 16:19-23;
+    or Rabbinic stock baselines treated neutrally as cultural comparanda), NEVER stop at Line 1''s reversal; lock
+    the thesis on Line 2''s original dialogue twist (vv.24-31 focusing on the five living brothers and Moses/Prophets).
+    STEP 2: On twin or clustered parables (Treasure/Pearl, Tower/King, Tares/Dragnet, Luke 15 triad), run Variable-Subtraction
+    & Medium-Constraint Compensation: (a) isolate the single flipped variable (accidental stumble vs deliberate
+    search) OR what variables are stripped away in a closing repeat (Dragnet strips sowing/sabotage to intensify
+    final separation), and (b) recognize physical constraints of the metaphor medium (sheep/coin cannot repent inside
+    the story, compensated in vv.7,10 tags). STEP 3: Audit Intra-Gospel Same-Image Re-Deployment (lamp in Luke 8
+    vs 11; leaven positive in Matt 13:33 vs warning in Luke 12:1) by re-anchoring in immediate audience/context
+    rather than a fixed symbol dictionary; trace cross-chapter gar...houtos maxim brackets (Matt 19:27-30 <-> 20:1-16)
+    and respect pre-passion audience question ceilings (Mark 13:4 tauta).'
+  anti_pattern: Do not halt interpretation at Line 1 of a two-line parable, force fixed single-polarity codebooks
+    onto reused images like leaven or lamps, or mistake a metaphor medium's physical limits for theological contradiction.
+  provenance:
+    source_type: bible_study_book
+    origin: 'SRC-BK10 (Ch.5, Ch.6, Ch.7, Ch.10, Ch.11, Ch.12) + SRC-BK11 (Ch.1-5, Ch.15, Ch.19) + SRC-BK11 (Preface
+      & Parables #7, #15, #17, #31-33) + SRC-BK12 (Ch.1-5, Ch.15, Ch.19)'
+    detail: 2026-12-11 distilled two-line folklore subversion, twin/cluster variable-subtraction, metaphor-medium
+      constraint compensation, intra-Gospel same-image re-deployment, cross-chapter gar...houtos bracketing, and
+      pre-passion question ceilings.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM53_defamiliarization_social_shock_and_fault_isolation
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: parable_and_first_century_realia_signals
+  when:
+    has_defamiliarization_or_fault_isolation_signal: true
+  instruction: 'STEP 1: Sound the Defamiliarization Alarm whenever a parable outcome feels ''obvious'' to modern
+    readers (Pharisee = villain, tax collector = hero; rich = evil, beggar = righteous). Reconstruct first-century
+    social prestige & retribution baselines (Pharisees respected for surpassing Torah fasting/tithing; tax collectors
+    civically ostracized and trapped in restitution deadlocks; wealth viewed as divine blessing) to recover why
+    original hearers were shocked. STEP 2: Enforce Four Anti-Caricature & Track-Record Guardrails: (a) preserve
+    surface track records at face value (forbid inventing hidden sins for respected figures or hidden virtues for
+    outcasts), (b) inventory text-verified virtues/grievances of criticized figures (e.g., elder brother''s years
+    of faithful service), (c) block Anti-Cross-Passage Smears (never import accusations from other chapters absent
+    locally) and modern class/labor ideology, and (d) audit Uncorroborated Character Smears (e.g., elder brother''s
+    ''prostitutes'' charge in Luke 15:30 absent from narrator''s account exposes speaker bitterness). STEP 3: Execute
+    Shared-Behavior Stripping (Fault Isolation): eliminate actions shared by BOTH sides or socially normal (all
+    10 virgins slept -> oil shortage is the sole fault; standing to pray was normal -> pros heauton ''to himself''
+    is the anomaly; Rich Man''s fault is sin of omission, not listed violence).'
+  anti_pattern: Never flatten respected first-century figures into cartoon villains by inventing unstated sins,
+    import cross-chapter smears, project modern labor/class ideology, or blame a character for normal behavior shared
+    by the commended side.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK10 (Ch.2, Ch.3, Ch.6, Ch.7, Ch.9, Ch.10, Ch.12) + SRC-BK11 (Ch.6, Ch.9, Ch.22) + SRC-BK12 (Ch.6,
+      Ch.9, Ch.22)
+    detail: 2026-12-11 distilled defamiliarization shock recovery, surface track-record preservation, anti-cross-passage
+      smear guard, uncorroborated character-smear check, and shared-behavior stripping fault isolation.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM54_first_century_legal_material_and_household_realia
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: parable_and_first_century_realia_signals
+  when:
+    has_first_century_legal_or_economic_realia_signal: true
+  instruction: 'STEP 1: Run a First-Century Legal-Rationality Audit whenever parable behavior looks absurd or extreme
+    — check attested Jewish/Roman statutes (Deut 21:16-17 lifetime estate division granting management without sale-disposal
+    rights; Roman criminal law against sowing darnel; absentee-landlord tenancy & ownerless-estate possession assumptions
+    in Mark 12; nocturnal traveler hospitality duty; Rabbinic 3-strike forgiveness limit calibrating Peter''s ''seven
+    times''). STEP 2: Run Material-Constraint Exoneration before moralizing characters — test physical limits (cloth
+    torches burning ~15 min with narrow single-person oil flasks -> wise virgins cannot split oil; one-room peasant
+    house with barred door & family on raised platform; open-courtyard reclining banquet explaining how an uninvited
+    guest accesses feet; Jewish 12-hour daylight clock converting 3rd/6th/9th/11th hour to 9am/12pm/3pm/5pm). STEP
+    3: Normalize Ancient Currencies into Wage-Day Ratios (denarius/drachma ~1 day''s wage, mina ~100 days, talent
+    = 6,000 denarii; e.g., 10,000 talents vs 100 denarii = 600,000:1 unpayable vs payable ratio) and preserve the
+    exact household status ladder (day-laborer hired hand < household bondservant < free son).'
+  anti_pattern: Never call the wise virgins 'selfish' while ignoring torch/flask physics, never read anachronistic
+    silver-tael translations without wage-day ratios, and never invert the ancient household ladder between hired
+    hands and bondservants.
+  provenance:
+    source_type: bible_study_book
+    origin: 'SRC-BK10 (Ch.1, Ch.3, Ch.5-8, Ch.10, Ch.12) + SRC-BK11 (Parables #12, #15, #16, #24-26, #29, #32-33,
+      #38-39) + SRC-BK11 (Ch.7, Ch.9, Ch.16, Ch.18, Ch.19) + SRC-BK12 (Ch.7, Ch.9, Ch.16, Ch.18, Ch.19)'
+    detail: 2026-12-11 distilled first-century legal-rationality audit, material-constraint exoneration, Jewish
+      12-hour clock & banquet staging, wage-day economic ratio normalization, and ancient household hierarchy.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: CM55_levantine_botanical_differential_species_and_allegory_reductio
+  category: craft_book_distilled
+  target_slot: observations
+  lens_input: parable_and_first_century_realia_signals
+  when:
+    has_botanical_realia_or_allegory_trap_signal: true
+  instruction: 'STEP 1: Run a Levantine Differential-Species & Agrarian Phenology Audit asking WHY this exact species
+    was chosen: (a) Darnel (Lolium temulentum: fungal toxicity, wheat-mimic shoots, interlocked fibrous roots forcing
+    harvest-time sorting, Matt 13:29-30); (b) Black Mustard (Brassica nigra: annual herb reaching shrub-like shade
+    for birds + proverbial smallness, NOT botanical taxonomy); (c) Fig Tree (late-spring leafing as sole reliable
+    summer cue vs evergreens/early almonds; hardy dual-crop phenology inside a labor-intensive vineyard, Luke 13:6-9);
+    (d) Look-alike household traps (round barley loaf/Galilee stone, dried fish/eel-snake, desert bird egg/curled
+    scorpion, Luke 11:11-12). STEP 2: Apply the 4-Way Figurative Genre Boundary (non-narrative maxim vs Fable [talking
+    animals] vs Allegory [coded detail mapping] vs Parable [everyday real-world plausibility]) and run the Allegorical
+    Plot-Corollary Reductio Stress-Test: push any proposed prop-to-doctrine mapping through the story''s plot (e.g.,
+    lamp oil = Holy Spirit forces the absurdity that the Spirit runs out and is bought from dealers -> abort!).
+    Honor ONLY text-explicit decoding keys (Matt 13:37-39) and verbatim OT intertextual codes (Isa 5:1-2 in Mark
+    12:1).'
+  anti_pattern: Never impose urban or modern botanical misunderstandings onto Levantine agriculture, never leave
+    a speculative prop allegory untested against plot-corollary absurdities, and never confuse proverbial hyperbole
+    with modern scientific taxonomy.
+  provenance:
+    source_type: bible_study_book
+    origin: 'SRC-BK10 (Ch.4, Ch.6, Ch.8, Ch.11) + SRC-BK11 (Parables #5, #6, #7, #10, #28) + SRC-BK11 (Ch.1, Ch.3,
+      Ch.5, Ch.10, Ch.20) + SRC-BK12 (Ch.1, Ch.3, Ch.5, Ch.10, Ch.20)'
+    detail: 2026-12-11 distilled Levantine botanical/agrarian differential-species realia, look-alike everyday traps,
+      4-way figurative genre matrix, and allegorical plot-corollary reductio stress-test.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini

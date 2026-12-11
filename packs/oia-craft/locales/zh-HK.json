@@ -1,0 +1,71 @@
+{
+  "lang": "zh-HK",
+  "display_name": "Hong Kong Traditional Chinese (zh-HK)",
+  "length_metric": "cjk_chars",
+  "length_scale": 1.65,
+  "script_guard": "zh_trad_big5",
+  "ai_cliche_blacklist": [
+    "在繁忙的現代社會中",
+    "在快節奏的生活裡",
+    "總而言之",
+    "綜上所述",
+    "值得我們深思",
+    "這顯示",
+    "這表明",
+    "我們可以發現",
+    "我們可以看到",
+    "繪聲繪影",
+    "賦能",
+    "抓手",
+    "閉環",
+    "底層邏輯"
+  ],
+  "meta_leak_blacklist": [
+    "在所給資料中",
+    "在所給的資料中",
+    "按所給馬索拉文本",
+    "按馬索拉文本所給的形式",
+    "所提供的交叉引用資料顯示",
+    "所給的譯本資料顯示",
+    "所給的資料在每一處",
+    "全語料僅出現於",
+    "在篇章分析中已特別標出",
+    "以引號標記起頭",
+    "希伯來文代碼",
+    "原文編號"
+  ],
+  "constitutional_overrides": [
+    {
+      "id": "no_verdict_tone",
+      "source": "bibleome_objectivity_charter",
+      "patterns": [
+        "顯然是",
+        "毫無疑問",
+        "毋庸置疑",
+        "正確的理解是",
+        "無可否認",
+        "唯一正確的解釋",
+        "這毫無爭議"
+      ]
+    },
+    {
+      "id": "no_preachy_imperative",
+      "source": "bibleome_gate5",
+      "patterns": [
+        "我們必須",
+        "我們應該",
+        "你必須",
+        "你應該",
+        "基督徒一定要",
+        "我們務必",
+        "切記要"
+      ]
+    }
+  ],
+  "grounding_guards": {
+    "verse_ref_regex": "([創出來民申書士得撒王代拉尼斯伯詩箴傳歌賽耶哀結但何珥摩俄拿彌鴻哈番該亞瑪太可路約徒羅林加弗腓西帖提多門來雅彼猶啟])\\s*(\\d+)\\s*[:：]\\s*(\\d+)",
+    "question_marks": ["？", "?"],
+    "forbid_stray_latin_prose": true,
+    "uniform_strongs_format": "H#### / G####"
+  }
+}

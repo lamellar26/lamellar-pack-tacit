@@ -1,0 +1,297 @@
+default_archetype: oia_narrative_conflict
+max_micro_moves: 4
+rules:
+- id: R01_short_transition_unit
+  priority: 100
+  when:
+    n_verses_lte: 2
+  select: oia_short_transition
+  preferred_moves:
+  - CM01_verb_subject_voice_shift
+  - CM07_alternative_wording_spotlight
+  - CM08_inner_mechanism_bridge
+  inject_directives:
+  - Keep depth strictly proportional to 1-2 verses; illuminate structural function cleanly without spoiling later
+    passages.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction)
+    detail: 2026-12-11 15-passage OIA diagnostic induction.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R02_parallel_law_or_decalogue
+  priority: 95
+  when:
+    has_parallel_law: true
+  select: oia_law_ritual_parallel
+  preferred_moves:
+  - CM05_parallel_three_column_diff
+  - CM17_law_covenant_form_and_paradigm
+  - CM08_inner_mechanism_bridge
+  inject_directives:
+  - Read the 3-column parallel diff lens and law-clause syntax lens first; foreground rationale/recipient shifts
+    directly in O, I, and T.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction) + SRC-BK01 (Ch.9)
+    detail: 2026-12-11 v0.3.0 paired CM05 parallel diff with CM17 covenant law form.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R03_landmark_creed
+  priority: 90
+  when:
+    is_landmark_creed: true
+  select: oia_poetry_psalm_oracle
+  preferred_moves:
+  - CM04_camera_zoom_spatial_arc
+  - CM07_alternative_wording_spotlight
+  - CM08_inner_mechanism_bridge
+  inject_directives:
+  - Trace the spatial/confessional trajectory and cover historically central interpretive debates (e.g., literal
+    vs metaphorical practice).
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction)
+    detail: 2026-12-11 15-passage OIA diagnostic induction.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R04_difficult_ethics_narrative
+  priority: 85
+  when:
+    is_difficult_ethics: true
+  select: oia_narrative_conflict
+  preferred_moves:
+  - CM01_verb_subject_voice_shift
+  - CM03_expectation_gap_and_silence
+  - CM08_inner_mechanism_bridge
+  inject_directives:
+  - Audit who speaks vs divine silence via verb_voice_shift_table; preserve moral discomfort honestly without cheap
+    apologetics or redefinition.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction) + SRC-BK01 (Ch.5, Ch.11)
+    detail: 2026-12-11 15-passage OIA audit; v0.3.0 reinforced against softening awkward texts.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R05_list_itinerary_border
+  priority: 80
+  when:
+    genre_in:
+    - list
+    - census
+    - itinerary
+    - border
+    - genealogy
+  select: oia_list_itinerary_border
+  preferred_moves:
+  - CM06_list_anomaly_interruption
+  - CM04_camera_zoom_spatial_arc
+  - CM07_alternative_wording_spotlight
+  inject_directives:
+  - Start from the list_anomaly_detector lens; honor the silence of bare entries without inventing melodrama.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction)
+    detail: 2026-12-11 15-passage OIA diagnostic induction.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R06a_apocalyptic_vision
+  priority: 78
+  when:
+    genre_in:
+    - apocalyptic
+    - revelation
+  select: oia_apocalyptic
+  preferred_moves:
+  - CM19_apocalyptic_hybrid_and_whole_vision
+  - CM03_expectation_gap_and_silence
+  - CM13_epistemic_limits_and_cruces
+  inject_directives:
+  - Anchor in self-decoded symbols and OT apocalyptic roots; read the whole vision dramatically without newspaper
+    exegesis and separate thlipsis from orge.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.13)
+    detail: 2026-12-11 v0.3.0 dedicated Revelation/Apocalyptic route.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R06b_acts_historical_precedent
+  priority: 77
+  when:
+    genre_in:
+    - acts
+    - historical_precedent
+  select: oia_narrative_conflict
+  preferred_moves:
+  - CM15_historical_precedent_and_intent_filter
+  - CM03_expectation_gap_and_silence
+  - CM08_inner_mechanism_bridge
+  inject_directives:
+  - Anchor in Luke's 6-panel progression; separate primary authorial intent from incidental detail and distinguish
+    descriptive/normal from mandatory/normative.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.6)
+    detail: 2026-12-11 v0.3.0 dedicated Acts historical-precedent route.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R06c_epistle_discourse
+  priority: 75
+  when:
+    genre_in:
+    - epistle
+    - discourse
+  select: oia_epistle_discourse
+  preferred_moves:
+  - CM11_epistle_connector_and_diatribe
+  - CM13_epistemic_limits_and_cruces
+  - CM08_inner_mechanism_bridge
+  inject_directives:
+  - Reconstruct the one-sided phone-call occasion from textual clues, trace indicative-to-imperative logic, and
+    enforce comparable-situation checks before modern applications.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.3-4)
+    detail: 2026-12-11 v0.3.0 calibrated Epistle route pairing CM11 + CM13 + CM08.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R07a_parable
+  priority: 74
+  when:
+    genre_in:
+    - parable
+  select: oia_parable
+  preferred_moves:
+  - CM16_parable_reference_points_and_twist
+  - CM03_expectation_gap_and_silence
+  - CM08_inner_mechanism_bridge
+  inject_directives:
+  - Lock onto 2-3 core reference points and the unexpected twist; refuse item-by-item allegorical decoding and read
+    'Kingdom of God is like' as the whole scenario.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.8)
+    detail: 2026-12-11 v0.3.0 dedicated Parable route split from Gospel narrative.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R07b_gospel_narrative
+  priority: 72
+  when:
+    genre_in:
+    - gospel
+  select: oia_gospel_narrative
+  preferred_moves:
+  - CM12_gospel_question_and_synoptic_lens
+  - CM05_parallel_three_column_diff
+  - CM08_inner_mechanism_bridge
+  inject_directives:
+  - Read both vertically (Jesus' audience vs Evangelist's placement) and horizontally (synoptic differences without
+    harmonizing away unique emphases).
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.7)
+    detail: 2026-12-11 v0.3.0 dedicated Gospel route detached from Epistle archetype.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R08_prophetic_lawsuit
+  priority: 70
+  when:
+    genre_in:
+    - prophecy
+    - prophetic_lawsuit
+  select: oia_prophetic_lawsuit
+  preferred_moves:
+  - CM10_prophetic_courtroom_and_irony
+  - CM09_psalm_parallelism_and_turn
+  - CM08_inner_mechanism_bridge
+  inject_directives:
+  - Verify oracle boundaries first, anchor in the near-historical horizon and Mosaic covenant sanctions, and apply
+    poetic parallelism to prophetic verse.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.10)
+    detail: 2026-12-11 v0.3.0 calibrated Prophetic route pairing CM10 + CM09 + CM08.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R09a_wisdom_literature
+  priority: 69
+  when:
+    genre_in:
+    - wisdom
+    - proverb
+    - job
+    - ecclesiastes
+    - song
+  select: oia_wisdom
+  preferred_moves:
+  - CM18_wisdom_subgenre_and_speaker_frame
+  - CM07_alternative_wording_spotlight
+  - CM08_inner_mechanism_bridge
+  inject_directives:
+  - Audit speaker authority in Job (42:7), read Proverbs as prudential maxims (not ironclad guarantees), read Ecclesiastes
+    against 12:13-14, and honor Song's lyric hyperbole first.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.12)
+    detail: 2026-12-11 v0.3.0 dedicated Wisdom route split from Psalms.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R09b_poetry_psalm_oracle
+  priority: 68
+  when:
+    genre_in:
+    - poetry
+    - psalm
+    - oracle
+  select: oia_poetry_psalm_oracle
+  preferred_moves:
+  - CM09_psalm_parallelism_and_turn
+  - CM07_alternative_wording_spotlight
+  - CM03_expectation_gap_and_silence
+  inject_directives:
+  - Audit pragmatic direction (prayer to God vs doctrine), read synonymous cola as one unified thought, align with
+    classic psalm form, and keep primary historical horizon first.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.11)
+    detail: 2026-12-11 v0.3.0 dedicated Psalms/Poetry route (Wisdom moved to R09a).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R10_law_and_ritual_general
+  priority: 62
+  when:
+    genre_in:
+    - law
+    - ritual
+    - case_law
+  select: oia_law_ritual_parallel
+  preferred_moves:
+  - CM17_law_covenant_form_and_paradigm
+  - CM01_verb_subject_voice_shift
+  - CM08_inner_mechanism_bridge
+  inject_directives:
+  - Classify apodictic vs casuistic syntax, treat concrete examples as representative paradigms, and explicitly
+    bridge ancient Israelite institutional distance before modern ethics.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.9)
+    detail: 2026-12-11 v0.3.0 attached CM17 as primary Law craft move.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: R11_narrative_default
+  priority: 50
+  when: {}
+  select: oia_narrative_conflict
+  preferred_moves:
+  - CM14_narrative_three_level_and_implicit_map
+  - CM01_verb_subject_voice_shift
+  - CM08_inner_mechanism_bridge
+  inject_directives:
+  - Situate the scene across three nested narrative horizons, distinguish description from prescription, and pair
+    pre-computed lenses with steelman symmetry.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.5)
+    detail: 2026-12-11 v0.3.0 attached CM14 3-level narrative & implicit-clue move.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini

@@ -1,0 +1,51 @@
+{
+  "lang": "en",
+  "display_name": "English",
+  "length_metric": "words",
+  "length_scale": 1.0,
+  "script_guard": null,
+  "ai_cliche_blacklist": [
+    "In today's fast-paced world",
+    "delve into",
+    "rich tapestry",
+    "it is worth noting",
+    "in conclusion",
+    "this clearly shows",
+    "needless to say"
+  ],
+  "meta_leak_blacklist": [
+    "in the provided data",
+    "in the supplied corpus",
+    "according to the provided Masoretic data",
+    "the provided cross-reference data shows",
+    "marked in the discourse analysis",
+    "appears in only three verses in the corpus"
+  ],
+  "constitutional_overrides": [
+    {
+      "id": "no_verdict_tone",
+      "source": "bibleome_objectivity_charter",
+      "patterns": [
+        "undoubtedly means",
+        "the only correct interpretation",
+        "clearly proves beyond doubt",
+        "obviously refers to"
+      ]
+    },
+    {
+      "id": "no_preachy_imperative",
+      "source": "bibleome_gate5",
+      "patterns": [
+        "we must ",
+        "we should ",
+        "you must ",
+        "you should ",
+        "christians must "
+      ]
+    }
+  ],
+  "grounding_guards": {
+    "verse_ref_regex": "\\b(Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Psalms?|Proverbs|Isaiah|Jeremiah|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Hebrews|James|Peter|Revelation)\\s+(\\d+)\\s*:\\s*(\\d+)\\b",
+    "question_marks": ["?"]
+  }
+}

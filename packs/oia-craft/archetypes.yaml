@@ -1,0 +1,632 @@
+archetypes:
+- id: oia_short_transition
+  name: Short Unit / Transition Frame (1-2 Verses)
+  description: Restrained exegetical craft for 1-2 verse formulas, headings, or transitions. Illuminate structural
+    function crisply without inflating scope or spoiling subsequent passages.
+  base_words:
+  - 160
+  - 380
+  slots:
+  - id: insight
+    label: Structural Function Insight
+    required: true
+    base_words:
+    - 30
+    - 75
+    purpose: Name the exact rhetorical or structural pivot performed by this brief unit inside its frame.
+  - id: observations
+    label: Focused Observations (O)
+    required: true
+    base_words:
+    - 40
+    - 100
+    purpose: Record 2-3 high-signal speaker, addressee, or verbal-form features present in these verses.
+  - id: theses
+    label: Restrained Claims (I)
+    required: true
+    base_words:
+    - 40
+    - 100
+    purpose: Draw 2 grounded claims strictly warranted by this unit alone.
+  - id: tensions
+    label: Genuine Friction (T)
+    required: false
+    base_words:
+    - 25
+    - 65
+    purpose: Include at most 1 genuine interpretive question if warranted; leave brief rather than manufacturing
+      conflict.
+  - id: applications
+    label: Crisp Application (A)
+    required: true
+    base_words:
+    - 35
+    - 95
+    purpose: Offer 1-2 grounded reflections with non-formulaic openings and concise questions (<=45 CJK chars).
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction)
+    detail: 2026-12-11 designed from 15-passage cross-genre qwen4-35b OIA audit.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: oia_narrative_conflict
+  name: Narrative, Dialogue & Difficult Ethics
+  description: Close-reading craft for narrative conflict, dialogue, or morally jarring passages. Pair Python verb-voice/silence
+    lenses with cognitive scaffolding to expose irony, reversals, and honest ethical tension.
+  base_words:
+  - 450
+  - 1050
+  slots:
+  - id: expected_vs_actual_gap
+    label: Cognitive Scaffold — Expectation vs Silence Gap (Internal)
+    required: false
+    base_words:
+    - 25
+    - 65
+    purpose: Before drafting O/I, state in 1-2 sentences what a reader expects to happen next vs what the text actually
+      records or leaves silent.
+  - id: insight
+    label: Narrative Reversal Insight
+    required: true
+    base_words:
+    - 60
+    - 135
+    purpose: Distill the sharpest structural reversal, silence, or voice shift revealed by close reading.
+  - id: observations
+    label: Voice, Zoom & Silence Observations (O)
+    required: true
+    base_words:
+    - 110
+    - 260
+    purpose: Trace verb-subject/voice shifts, camera-zoom arcs, Leitwort pivots, and notable silences using pre-computed
+      lenses.
+  - id: theses
+    label: Grounded Narrative Claims (I)
+    required: true
+    base_words:
+    - 110
+    - 260
+    purpose: Synthesize how textual craft drives the narrative argument without speculative psychologizing.
+  - id: tensions
+    label: Steelman Multi-Tradition Tensions (T)
+    required: true
+    base_words:
+    - 90
+    - 220
+    purpose: Present 2-3 genuine textual or ethical tensions with balanced steelman readings across traditions.
+  - id: rationalization_in_text
+    label: Cognitive Scaffold — Human Mechanism in Text (Internal)
+    required: false
+    base_words:
+    - 25
+    - 65
+    purpose: Identify the concrete self-protective excuse, false security, or moral dilemma operating in the text
+      before writing modern applications.
+  - id: applications
+    label: Mechanism-Bridged Applications (A)
+    required: true
+    base_words:
+    - 90
+    - 210
+    purpose: Bridge from the identified human mechanism to varied modern contexts with crisp, incisive questions.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction)
+    detail: 2026-12-11 designed from 15-passage cross-genre qwen4-35b OIA audit.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: oia_list_itinerary_border
+  name: Census, Itinerary, Border & Genealogy
+  description: Disciplined exegetical craft for lists, itineraries, censuses, and territorial borders. Leverage
+    anomaly-detection lenses to spotlight structural interruptions while honoring the silence of bare lists.
+  base_words:
+  - 350
+  - 820
+  slots:
+  - id: insight
+    label: Pattern & Interruption Insight
+    required: true
+    base_words:
+    - 55
+    - 125
+    purpose: Show how the interplay of repetitive order and sudden narrative interruption carries theological weight.
+  - id: observations
+    label: Formula, Anchor & Anomaly Observations (O)
+    required: true
+    base_words:
+    - 90
+    - 210
+    purpose: Document formulaic rhythm, start/end geographical anchors, and exact structural anomalies flagged by
+      the list-anomaly lens.
+  - id: theses
+    label: Structural & Covenantal Claims (I)
+    required: true
+    base_words:
+    - 85
+    - 195
+    purpose: Interpret the canonical purpose of the list and its rare/unexpected wording without allegorizing routine
+      names.
+  - id: tensions
+    label: Literary vs Archival Tensions (T)
+    required: true
+    base_words:
+    - 70
+    - 165
+    purpose: Compare theological-ordering and archival/source readings fairly on real silences or anomalies.
+  - id: applications
+    label: Ordinary-Perseverance Applications (A)
+    required: true
+    base_words:
+    - 70
+    - 170
+    purpose: Connect calmly to ordinary faithfulness, memory, or boundary-living without manufacturing melodrama.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction)
+    detail: 2026-12-11 designed from 15-passage cross-genre qwen4-35b OIA audit.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: oia_law_ritual_parallel
+  name: Ritual, Case Law & Parallel Legislation
+  description: Precision craft for ritual prescriptions, case law, and parallel codes (e.g., Deut 5 vs Exod 20).
+    Leverage 3-column parallel-diff lenses and cultural-bridge discipline.
+  base_words:
+  - 450
+  - 1050
+  slots:
+  - id: insight
+    label: Legal Pivot & Motive Insight
+    required: true
+    base_words:
+    - 60
+    - 135
+    purpose: Illuminate the addressee shift, legal pivot, or rationale shift that anchors the statute.
+  - id: observations
+    label: Statutory & Parallel-Diff Observations (O)
+    required: true
+    base_words:
+    - 110
+    - 260
+    purpose: Detail exact statutory conditions, addressee shifts, Leitwort pivots, and 3-column parallel-code differences
+      (deleted/added/replaced).
+  - id: theses
+    label: Legal-Theological Claims (I)
+    required: true
+    base_words:
+    - 110
+    - 260
+    purpose: Articulate how statutory design protects life, worship, or covenant justice in its historical world.
+  - id: tensions
+    label: Inter-Code & Jurisprudential Tensions (T)
+    required: true
+    base_words:
+    - 90
+    - 220
+    purpose: Explore genuine inter-code motive shifts, evidence-vs-intent tensions, or ancient social-structure
+      friction with steelman symmetry.
+  - id: rationalization_in_text
+    label: Cognitive Scaffold — Ancient Institution vs Core Ethic (Internal)
+    required: false
+    base_words:
+    - 25
+    - 65
+    purpose: Name the institutional distance between ancient Israel and modern life before bridging to durable ethical
+      principles.
+  - id: applications
+    label: Culturally Bridged Applications (A)
+    required: true
+    base_words:
+    - 90
+    - 210
+    purpose: Translate the durable ethical principle into varied modern situations with sharp, concise reflection
+      questions.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction) + SRC-BK01 (Ch.9)
+    detail: 2026-12-11 designed from 15-passage OIA audit and reinforced with Ch.9 covenant-law methodology.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: oia_poetry_psalm_oracle
+  name: Poetic Oracle, Psalm & Landmark Creed
+  description: Craft for Hebrew poetry, Psalms, prophetic oracles, and core creeds (e.g., Shema). Combine parallelism
+    analysis, emotional-turn tracking, and historical-first horizon ordering.
+  base_words:
+  - 450
+  - 1050
+  slots:
+  - id: insight
+    label: Poetic Pivot & Confessional Insight
+    required: true
+    base_words:
+    - 60
+    - 135
+    purpose: Capture the poetic turn, imagery climax, or confessional logic cleanly.
+  - id: observations
+    label: Parallelism, Imagery & Pronoun Observations (O)
+    required: true
+    base_words:
+    - 110
+    - 260
+    purpose: Analyze synonymous/antithetical/staircase parallelism, emotional/addressee pivot points, and spatial
+      zoom arcs.
+  - id: theses
+    label: Horizon-Ordered Claims (I)
+    required: true
+    base_words:
+    - 110
+    - 260
+    purpose: Ground interpretation in the primary poetic/historical horizon before tracing later canonical echoes.
+  - id: tensions
+    label: Classic Poetic & Creedal Tensions (T)
+    required: true
+    base_words:
+    - 90
+    - 220
+    purpose: Present historically central interpretive debates (e.g., monotheistic syntax, literal vs metaphorical
+      practice, immediate vs messianic horizon).
+  - id: applications
+    label: Contemplative Non-Formulaic Applications (A)
+    required: true
+    base_words:
+    - 90
+    - 210
+    purpose: Invite honest contemplative response rooted in the poem's actual emotional movement with varied openings
+      and crisp questions.
+  provenance:
+    source_type: ai_diagnostic_induction
+    origin: SRC-AI01 (Cross-Genre OIA Diagnostic Induction) + SRC-BK01 (Ch.11)
+    detail: 2026-12-11 designed from 15-passage OIA audit and calibrated with Ch.11 Psalms methodology.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: oia_prophetic_lawsuit
+  name: Prophetic Indictment, Oracle & Hope
+  description: Craft for prophetic speeches, covenant lawsuits (rib), and woe/salvation oracles. Track courtroom
+    roles, rhetorical irony, and historical-judgment-to-restoration hinges.
+  base_words:
+  - 450
+  - 1050
+  slots:
+  - id: insight
+    label: Prophetic Confrontation Insight
+    required: true
+    base_words:
+    - 60
+    - 135
+    purpose: Distill the exact indictment-vs-promise hinge or prophetic irony driving the oracle.
+  - id: observations
+    label: Courtroom Voice & Rhetorical Observations (O)
+    required: true
+    base_words:
+    - 110
+    - 260
+    purpose: Map speaker changes (YHWH/prophet/quoted opponents), courtroom summons markers, and shocking metaphor
+      reversals.
+  - id: theses
+    label: Covenant-Lawsuit Claims (I)
+    required: true
+    base_words:
+    - 110
+    - 260
+    purpose: Explain how the oracle diagnoses covenant breach and grounds judgment or restoration in covenant memory.
+  - id: tensions
+    label: Judgment & Fulfillment Tensions (T)
+    required: true
+    base_words:
+    - 90
+    - 220
+    purpose: Balance historical near-horizon readings and broader canonical/eschatological readings fairly.
+  - id: rationalization_in_text
+    label: Cognitive Scaffold — Quoted Illusion Exposed (Internal)
+    required: false
+    base_words:
+    - 25
+    - 65
+    purpose: Identify the false security or religious illusion quoted or dismantled by the prophet before drafting
+      modern applications.
+  - id: applications
+    label: Prophetic Self-Examination Applications (A)
+    required: true
+    base_words:
+    - 90
+    - 210
+    purpose: Expose analogous modern illusions with sober, non-preachy reflection questions.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.10)
+    detail: 2026-12-11 calibrated with Ch.10 prophetic oracle boundaries, speech forms, and near-horizon priority.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: oia_epistle_discourse
+  name: Epistle Occasion, Argument & Discourse
+  description: Craft for NT epistles — one-sided 'phone call' occasion reconstruction, 6-element structure, logical
+    connectors, diatribe voices, metaphor target consistency, and indicative-to-imperative hinges.
+  base_words:
+  - 450
+  - 1050
+  slots:
+  - id: insight
+    label: Occasion & Argument Hinge Insight
+    required: true
+    base_words:
+    - 60
+    - 135
+    purpose: Pinpoint the concrete pastoral occasion and logical fulcrum (indicative -> imperative) driving the
+      paragraph.
+  - id: observations
+    label: Occasion, Connector & Diatribe Observations (O)
+    required: true
+    base_words:
+    - 110
+    - 260
+    purpose: Trace 6-element letter anomalies, topic-shift markers (peri de), causal/inferential connectors (gar/oun/alla),
+      diatribe voices, Greek genitive functions, and metaphor target consistency.
+  - id: theses
+    label: Discourse-Logic Claims (I)
+    required: true
+    base_words:
+    - 110
+    - 260
+    purpose: Show how the author builds the theological argument step-by-step for the original community's concrete
+      crisis without over-claiming beyond task-theology evidence.
+  - id: tensions
+    label: Interpretive Tradition & Crux Tensions (T)
+    required: true
+    base_words:
+    - 90
+    - 220
+    purpose: Present major scholarly and confessional readings (Reformed, New Perspective, Catholic, Critical, Patristic)
+      and crux pros/cons via steelman symmetry.
+  - id: rationalization_in_text
+    label: Cognitive Scaffold — Underlying Misconception & Cultural Bridge (Internal)
+    required: false
+    base_words:
+    - 25
+    - 65
+    purpose: Name the specific pastoral misconception and test comparable-situation distance before writing modern
+      applications.
+  - id: applications
+    label: Community & Heart Applications (A)
+    required: true
+    base_words:
+    - 90
+    - 210
+    purpose: Translate the passage's durable principle into concrete, varied modern life questions without slipping
+      into moralistic imperatives or anachronism.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.3-4)
+    detail: 2026-12-11 focused exclusively on NT Epistles per Ch.3-4 (Gospels and Parables split into dedicated
+      archetypes).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: oia_gospel_narrative
+  name: Gospel Two-Axis Narrative & Teaching
+  description: Craft for the four Gospels combining horizontal synoptic comparison (anti-harmonizing) and vertical
+    double historical context (Jesus' setting vs Evangelist's editorial frame & rhetorical forms).
+  base_words:
+  - 450
+  - 1050
+  slots:
+  - id: insight
+    label: Two-Axis Editorial & Kingdom Insight
+    required: true
+    base_words:
+    - 60
+    - 135
+    purpose: Illuminate how Jesus' original rhetorical move and the Evangelist's distinctive placement reinforce
+      each other.
+  - id: observations
+    label: Synoptic, Audience & Rhetoric Observations (O)
+    required: true
+    base_words:
+    - 110
+    - 260
+    purpose: Track exact audience (disciples/crowds/opponents), rhetorical form (hyperbole/irony/pronouncement story),
+      editorial sandwich/framing, and horizontal synoptic differences.
+  - id: theses
+    label: Dual-Context Kingdom Claims (I)
+    required: true
+    base_words:
+    - 110
+    - 260
+    purpose: Synthesize meaning in Jesus' first-century Jewish horizon and in the Evangelist's narrative arc without
+      harmonizing away unique emphases.
+  - id: tensions
+    label: Synoptic & Kingdom-Ethic Tensions (T)
+    required: true
+    base_words:
+    - 90
+    - 220
+    purpose: Compare scholarly and confessional readings of synoptic differences, hyperbolic demands, or kingdom
+      ethics via steelman symmetry.
+  - id: rationalization_in_text
+    label: Cognitive Scaffold — Interlocutor Trap or Misplaced Confidence (Internal)
+    required: false
+    base_words:
+    - 25
+    - 65
+    purpose: Identify the religious trap, misplaced confidence, or cultural expectation exposed in the scene before
+      drafting modern applications.
+  - id: applications
+    label: Kingdom-Response Applications (A)
+    required: true
+    base_words:
+    - 90
+    - 210
+    purpose: Translate the passage's call to response into varied contemporary situations with crisp reflection
+      questions.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.7)
+    detail: 2026-12-11 distilled from Ch.7 as a dedicated two-axis Gospel archetype.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: oia_parable
+  name: Gospel Parable — Reference Points & Twist
+  description: Dedicated anti-allegory craft for Jesus' parables — lock onto 2-3 core points of reference, expose
+    the unexpected cultural twist, and honor the whole-scenario 'Kingdom of God is like' dynamic.
+  base_words:
+  - 420
+  - 980
+  slots:
+  - id: expected_vs_actual_gap
+    label: Cognitive Scaffold — Expected Script vs Subversive Twist (Internal)
+    required: false
+    base_words:
+    - 25
+    - 65
+    purpose: State what first-century hearers expected from the 2-3 reference points vs the shocking twist that
+      breaks their script.
+  - id: insight
+    label: Subversive Parable Impact Insight
+    required: true
+    base_words:
+    - 60
+    - 135
+    purpose: Capture the arresting call to response triggered by the parable's twist.
+  - id: observations
+    label: Subtype, Reference-Point & Twist Observations (O)
+    required: true
+    base_words:
+    - 100
+    - 240
+    purpose: Identify parable subtype, 2-3 core reference points, audience groups (or ending-reconstructed audience),
+      and the exact reversal point without item-by-item allegorizing.
+  - id: theses
+    label: Whole-Scenario Kingdom Claims (I)
+    required: true
+    base_words:
+    - 100
+    - 240
+    purpose: Interpret the entire story's rhetorical punch in its original setting and Evangelist's context without
+      flattening it into a flat moral.
+  - id: tensions
+    label: Interpretive & Audience-Shift Tensions (T)
+    required: true
+    base_words:
+    - 80
+    - 200
+    purpose: Weigh competing scholarly views on original vs canonical re-aiming or contested twists fairly.
+  - id: applications
+    label: Contemporary Analogous-Shock Applications (A)
+    required: true
+    base_words:
+    - 85
+    - 200
+    purpose: Offer clearly marked contemporary analogies that preserve the original discomfort and invitation with
+      crisp questions.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.8)
+    detail: 2026-12-11 distilled from Ch.8 as a dedicated anti-allegory Parable archetype.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: oia_wisdom
+  name: Wisdom Literature (Proverbs, Job, Ecclesiastes, Song)
+  description: Subgenre-aware craft for biblical wisdom — non-guarantee maxims (Proverbs), speaker-authority audit
+    (Job), 'under the sun' foil frame (Ecclesiastes), and impressionistic marital lyric anti-totality-transfer (Song).
+  base_words:
+  - 420
+  - 980
+  slots:
+  - id: insight
+    label: Subgenre & Book-Frame Insight
+    required: true
+    base_words:
+    - 60
+    - 135
+    purpose: State clearly how the unit functions inside its wisdom subgenre and whole-book argument.
+  - id: observations
+    label: Speaker, Maxim & Poetic-Device Observations (O)
+    required: true
+    base_words:
+    - 100
+    - 240
+    purpose: Identify speaker identity/authority (Job), maxim form & cultural vehicle (Proverbs), 'under the sun'
+      horizon markers (Ecclesiastes), or impressionistic imagery (Song).
+  - id: theses
+    label: Frame-Anchored Wisdom Claims (I)
+    required: true
+    base_words:
+    - 100
+    - 240
+    purpose: Draw sober claims calibrated against whole-book conclusions (Job 42:7, Eccl 12:13-14, proverb-to-proverb
+      balance) without legalistic guarantees.
+  - id: tensions
+    label: Retribution, Authorship & Allegory Tensions (T)
+    required: true
+    base_words:
+    - 85
+    - 205
+    purpose: Present classic debates (e.g., Elihu's status, Qohelet's positive vs foil tone, literal vs canonical/allegorical
+      Song readings) via steelman symmetry.
+  - id: applications
+    label: Prudential & Reflective Applications (A)
+    required: true
+    base_words:
+    - 85
+    - 200
+    purpose: Translate prudential principles into varied modern choices without promising automatic prosperity or
+      ignoring suffering.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.12)
+    detail: 2026-12-11 distilled from Ch.12, splitting Wisdom Literature out of the Psalms archetype.
+    added_at: '2026-12-11'
+    added_by: excelb_gemini
+- id: oia_apocalyptic
+  name: Apocalyptic Vision & Triple-Hybrid Prophecy
+  description: Disciplined craft for Revelation and apocalyptic visions — triple-hybrid genre (Apocalypse + Prophecy
+    + Epistle), self-decoded symbol anchors, whole-vision focus, thlipsis vs orge separation, and 4-school steelman
+    balance.
+  base_words:
+  - 460
+  - 1080
+  slots:
+  - id: insight
+    label: Whole-Vision Dramatic Insight
+    required: true
+    base_words:
+    - 60
+    - 135
+    purpose: Distill the overarching dramatic message of the vision for its original pressured audience and enduring
+      theological horizon.
+  - id: observations
+    label: Hybrid-Genre, Self-Decoded Symbol & Vocabulary Observations (O)
+    required: true
+    base_words:
+    - 115
+    - 270
+    purpose: Document epistle/prophetic/apocalyptic markers, text-decoded symbols, OT apocalyptic roots (Dan/Ezek/Zech/Isa),
+      dramatic panel placement, and thlipsis vs orge subjects.
+  - id: theses
+    label: Whole-Vision & Historical-Horizon Claims (I)
+    required: true
+    base_words:
+    - 115
+    - 270
+    purpose: Explain the vision as a unified symbolic drama without dissecting decorative ornaments into secret
+      codes or modern headlines.
+  - id: tensions
+    label: Four-School Eschatological Tensions (T)
+    required: true
+    base_words:
+    - 95
+    - 230
+    purpose: Present Preterist, Historicist, Futurist, and Idealist (and millennial/chronology) readings fairly
+      with steelman symmetry.
+  - id: applications
+    label: Endurance & Discernment Applications (A)
+    required: true
+    base_words:
+    - 85
+    - 200
+    purpose: Connect the vision's call to faithful witness and idol-discernment to modern life without date-setting
+      or speculative geopolitics.
+  provenance:
+    source_type: bible_study_book
+    origin: SRC-BK01 (Ch.13)
+    detail: 2026-12-11 distilled from Ch.13 to cover Apocalyptic/Revelation triple-hybrid visions (single eschatological
+      verdict excluded).
+    added_at: '2026-12-11'
+    added_by: excelb_gemini

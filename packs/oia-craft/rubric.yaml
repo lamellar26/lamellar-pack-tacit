@@ -1,0 +1,32 @@
+dimensions:
+- id: exegetical_craft_depth
+  name: Exegetical Craft & Microscope Depth
+  weight: 0.35
+  criteria: Effectively executes the routed craft moves (verb/voice shifts, Leitwort semantic pivots, expectation
+    gaps, parallel-code/synoptic diffs, covenant law form, wisdom speaker framing, parable reference points, apocalyptic
+    whole-vision, or epistle occasion reconstruction) to surface genuine text-grounded insights beyond surface word-counting.
+- id: epistemic_objectivity_steelman
+  name: Epistemic Objectivity, Crux Adjudication & Steelman Symmetry
+  weight: 0.3
+  criteria: Passes the 4-tradition knife test (method without sectarian conclusions); on recognized interpretive
+    cruces and variants, presents competing options with balanced pros/cons and contextual coherence rather than
+    devotional preference; every coexisting tradition is steelmanned accurately without verdict transitions.
+- id: scaffolding_and_application_resonance
+  name: Mechanism-Bridged Application & Cultural Discipline
+  weight: 0.2
+  criteria: Respects original-meaning boundaries, descriptive-vs-normative discipline, comparable-situation checks,
+    and ancient-to-modern institutional distance; varies openings beyond repetitive formulas and closes with crisp
+    reflection questions.
+- id: prose_clarity_and_restraint
+  name: Prose Clarity, Proportional Restraint & Lens Fidelity
+  weight: 0.15
+  criteria: Reads like lucid human biblical commentary with proportional length on short units, clean integration
+    of lens signals, and zero database meta-leakage.
+kill_lines:
+- layer1_bibleome_guard_pass: true
+- citations_ok_100pct: true
+- zero_fabricated_verse_refs: true
+- zero_count_or_arithmetic_errors: true
+- zero_simplified_or_code_switch_holes: true
+- zero_verdict_language_or_meta_leak: true
+- zero_genre_category_errors: true

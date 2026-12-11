@@ -1,0 +1,124 @@
+{
+  "pack_id": "oia-craft",
+  "version": "0.8.0",
+  "domain": "bibleome_oia_exegesis_craft",
+  "default_locale": "zh-HK",
+  "fuel_adapter": "oia_v10",
+  "distilled_at": "2026-12-11",
+  "architecture_division": {
+    "layer1_bibleome_pack": "Deterministic objective error prevention & 0% GPU DB microscope lenses (21 signal groups: counts, Strong's format, meta-leakage, simplified-Chinese & code-switch guard, OC1.4-OC1.6 genre & O/I purity firewall, dual-canon/paratext, rare-lemma/hapax, internal-seam, epistolary-paratext/hymn, spiral/hook-word, prophetic form/OAN/edition signals, narrative-criticism detectors, and parable contrast/a-fortiori, wage-day ratio, Levantine botanical & first-century legal realia detectors).",
+    "layer3_tacit_pack": "Pure generative exegetical craft skills (55 procedural micro-moves CM01-CM55 across all biblical genres plus signal-triggered precision, inductive OIPA, canonical-paratext, advanced prophetic literature, narrative criticism, and parable-logic & first-century cultural/botanical realia moves, 11 archetypes, 15 routing rules, cognitive scaffolding slots, lens-reading directives, and 4-dimension blind rubric)."
+  },
+  "sources_catalog": [
+    {
+      "source_id": "SRC-AI01",
+      "source_type": "ai_diagnostic_induction",
+      "origin": "SRC-AI01 — Cross-Genre OIA Diagnostic Induction",
+      "detail": "2026-12-11 cross-genre audit of OIA outputs and live batch review (CM01-CM08)."
+    },
+    {
+      "source_id": "SRC-BK01",
+      "source_type": "bible_study_book",
+      "origin": "SRC-BK01 — Genre-Aware Exegesis Methodology Reference #1",
+      "detail": "2026-12-11 abstract methodology distillation across 13 genre-exegesis chapters (zero verbatim copying, 4-tradition neutrality passed; added CM13-CM19 and upgraded CM03/05/07/08/09/10/11/12)."
+    },
+    {
+      "source_id": "SRC-BK02",
+      "source_type": "bible_study_book",
+      "origin": "SRC-BK02 — Close-Reading & Translation-Trap Reference #2",
+      "detail": "2026-12-11 abstract methodology distillation across 4 parts / 46 diagnostic units (zero verbatim copying, 4-tradition neutrality passed, unilateral theological/pastoral verdicts excluded; added CM20-CM25 and sharpened CM08/11/16)."
+    },
+    {
+      "source_id": "SRC-BK03",
+      "source_type": "bible_study_book",
+      "origin": "SRC-BK03 — Four-Step Inductive OIPA Reference #3",
+      "detail": "2026-12-11 abstract methodology distillation across 7 chapters & appendices (zero verbatim copying, 4-tradition neutrality passed; added OIPA narrative-vs-discourse split, syntactic head-word layout, principle abstraction ladder, protagonist audit, counterfactual probing, and diachronic translation drift)."
+    },
+    {
+      "source_id": "SRC-BK04",
+      "source_type": "bible_study_book",
+      "origin": "SRC-BK04 — Multi-Method Inductive Study Reference #4",
+      "detail": "2026-12-11 abstract methodology distillation across 12 study methods (zero verbatim copying, devotional/allegorical items excluded; added concentric cross-ref grading, macro bookends/proportion synthesis, multi-lens character lifecycle, multi-antonym & virtue-distortion axis, and conditional promise audit)."
+    },
+    {
+      "source_id": "SRC-BK05",
+      "source_type": "bible_study_book",
+      "origin": "SRC-BK05 — Practical Inductive OIA Handbook Reference #5",
+      "detail": "2026-12-11 abstract methodology distillation across 5 parts (zero verbatim copying, unilateral sectarian/devotional items excluded; added O/I purity firewall, 3-tier question taxonomy, contrapositive conditional logic, explicit-emotion focalization, inclusio framing, and anti-projection/role-reversal guards)."
+    },
+    {
+      "source_id": "SRC-BK06",
+      "source_type": "bible_study_book",
+      "origin": "SRC-BK06 — Old Testament Canon & Poetics Reference #6",
+      "detail": "2026-12-11 abstract methodology distillation across 10 lessons (zero verbatim copying, 4-tradition neutrality passed, unilateral historical-critical & sectarian verdicts excluded; added CM31-CM35 and calibrated CM01/05/09/10/13/17/18/19/20/23/24/28/29/30)."
+    },
+    {
+      "source_id": "SRC-BK07",
+      "source_type": "bible_study_book",
+      "origin": "SRC-BK07 — New Testament Literature & Epistolary Pragmatics Reference #7",
+      "detail": "2026-12-11 abstract methodology distillation across 10 lessons (zero verbatim copying, 4-tradition neutrality passed, sectarian/pastoral verdicts excluded; added CM36-CM40 and calibrated CM01/05/12/13/18/19/20/23/24/29/30)."
+    },
+    {
+      "source_id": "SRC-BK08",
+      "source_type": "bible_study_book",
+      "origin": "SRC-BK08 — Prophetic Form & Poetics Reference #8",
+      "detail": "2026-12-11 abstract methodology distillation across 6 chapters (zero verbatim copying, 4-tradition neutrality passed, unilateral redaction hypotheses & historical surveys excluded; added CM41-CM45 and calibrated CM05/10/17/19/20/24/29/31)."
+    },
+    {
+      "source_id": "SRC-BK09",
+      "source_type": "bible_study_book",
+      "origin": "SRC-BK09 — Gospel Narrative Criticism Reference #9",
+      "detail": "2026-12-11 abstract narrative-criticism methodology distillation across 7 sections (zero verbatim copying, 4-tradition neutrality passed, devotional essays excluded; added CM46-CM50 and calibrated CM02/03/05/12/13/20/22/28/29)."
+    },
+    {
+      "source_id": "SRC-BK10",
+      "source_type": "bible_study_book",
+      "origin": "SRC-BK10 — First-Century Parable Culture & Structure Reference #10",
+      "detail": "2026-12-11 abstract methodology distillation across 12 chapters (zero verbatim copying, 4-tradition neutrality passed, modern sermons/prayers excluded; added CM51-CM55 and calibrated CM01/16/20)."
+    },
+    {
+      "source_id": "SRC-BK11",
+      "source_type": "bible_study_book",
+      "origin": "SRC-BK11 — Levantine Natural Ecology & Parable Realia Reference #11",
+      "detail": "2026-12-11 surgical realia distillation across 40 parables (zero verbatim copying, devotional homiletics excluded; contributed Levantine botanical/horticultural realia, wage-day ratios, Semitic pun awareness, and Rabbinic baseline contrasts to CM52/54/55 & CM16/20)."
+    },
+    {
+      "source_id": "SRC-BK12",
+      "source_type": "bible_study_book",
+      "origin": "SRC-BK12 — Parable Cluster Logic & Allegorical Reductio Reference #12",
+      "detail": "2026-12-11 surgical parable-logic distillation across 22 chapters (zero verbatim copying, sectarian sermons excluded; contributed contrast/a-fortiori polarity, antihero trait quarantine, cluster variable-subtraction, medium-constraint compensation, and allegorical reductio stress-test to CM51-CM55 & CM01/16/25)."
+    }
+  ],
+  "provenance_policy": {
+    "required_on_every_rule": true,
+    "schema_fields": [
+      "source_type",
+      "origin",
+      "detail",
+      "added_at",
+      "added_by"
+    ],
+    "allowed_source_types": [
+      "ai_diagnostic_induction",
+      "ai_genre_design",
+      "bible_study_book",
+      "human_editorial",
+      "corpus_distillation"
+    ],
+    "book_distillation_rule": "When adding exegetical techniques from Bible study books, extract ONLY abstract methodological moves (zero verbatim quotes >= 12 chars, pass 4-tradition objectivity knife test) and record book title, author, and chapter in `provenance`.",
+    "language_rule": "All core pack files (manifest.json, micro_moves.yaml, archetypes.yaml, routing_rules.yaml, rubric.yaml, locales/en.json) including provenance fields MUST be written strictly in English; only locales/zh-HK.json uses Traditional Chinese."
+  },
+  "paired_lenses_module": "bibleomecore.exegetical_lenses",
+  "epistemic_charter": {
+    "method_not_conclusions": true,
+    "four_tradition_knife_test_passed": true,
+    "anti_overreading_enabled": true,
+    "steelman_symmetry_required": true
+  },
+  "sanitization_audit": {
+    "max_verbatim_overlap_chars": 0,
+    "pii_hits": 0,
+    "sectarian_conclusions_injected": 0,
+    "reviewed_by": "project_165_v080_be025_be007_be009_parables_distillation"
+  }
+}
