@@ -1,4 +1,4 @@
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 """lamellar-pack-tacit: FDE Tacit Knowledge Plate (3-tier pyramid + 4 deterministic gates)."""
 
 from .anticopy import AntiCopyIndex
